@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
   <meta name="theme-color" content="#f9fafb">
-  <title data-stellar-page-meta="">C/C++ 中的内存管理 - HCC's Blog</title>
+  <title data-stellar-page-meta="">C/C++ 中的内存管理？看这一篇就够了 - HCC's Blog</title>
   <script data-stellar-script="core">
     (function () {
       var key = 'stellar:v2:leftbar-state';
@@ -29,22 +29,24 @@
     })();
   </script>
 
-  <meta name="description" content="C/C++ 中的内存管理" data-stellar-page-meta="">
+  <meta name="description" content="C/C++ 中的内存管理、智能指针等内容" data-stellar-page-meta="">
 <meta property="og:type" content="article" data-stellar-page-meta="">
-<meta property="og:title" content="C/C++ 中的内存管理" data-stellar-page-meta="">
+<meta property="og:title" content="C/C++ 中的内存管理？看这一篇就够了" data-stellar-page-meta="">
 <meta property="og:url" content="https://www.hcc1203.top/posts/embedding/C-Memory/" data-stellar-page-meta="">
 <meta property="og:site_name" content="HCC's Blog" data-stellar-page-meta="">
-<meta property="og:description" content="C/C++ 中的内存管理" data-stellar-page-meta="">
+<meta property="og:description" content="C/C++ 中的内存管理、智能指针等内容" data-stellar-page-meta="">
 <meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
-<meta property="og:image" content="https://www.hcc1203.top/img/embedding/memory/%E5%86%85%E5%AD%98%E5%9B%9B%E5%8C%BA.png" data-stellar-page-meta="">
+<meta property="og:image" content="https://www.hcc1203.top/posts/embedding/C-Memory/img/embedding/memory/%E5%86%85%E5%AD%98%E5%9B%9B%E5%8C%BA.png" data-stellar-page-meta="">
 <meta property="article:author" content="HCC" data-stellar-page-meta="">
 <meta property="article:published_time" content="2026-11-26T13:58:39.000Z" data-stellar-page-meta="">
-<meta property="article:modified_time" content="2026-11-26T13:59:20.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-10T12:35:55.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="C/C++" data-stellar-page-meta="">
+<meta property="article:tag" content="嵌入式" data-stellar-page-meta="">
 <meta name="twitter:card" content="summary" data-stellar-page-meta="">
-<meta name="twitter:image" content="https://www.hcc1203.top/img/embedding/memory/%E5%86%85%E5%AD%98%E5%9B%9B%E5%8C%BA.png" data-stellar-page-meta=""><meta name="twitter:title" content="C/C++ 中的内存管理" data-stellar-page-meta="">
+<meta name="twitter:image" content="https://www.hcc1203.top/posts/embedding/C-Memory/img/embedding/memory/%E5%86%85%E5%AD%98%E5%9B%9B%E5%8C%BA.png" data-stellar-page-meta=""><meta name="twitter:title" content="C/C++ 中的内存管理？看这一篇就够了" data-stellar-page-meta="">
   
   
-  <meta name="keywords" content="AI,LLM,嵌入式,Python,机器学习" data-stellar-page-meta="">
+  <meta name="keywords" content="嵌入式,C/C++" data-stellar-page-meta="">
 
   <!-- feed -->
   
@@ -58,7 +60,7 @@
 
   
 
-  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"HCC","sameAs":[]},"dateCreated":"2026-11-26T21:58:39+08:00","dateModified":"2026-11-26T21:59:20+08:00","datePublished":"2026-11-26T21:58:39+08:00","description":"C/C++ 中的内存管理","headline":"C/C++ 中的内存管理","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.hcc1203.top/posts/embedding/C-Memory/"},"publisher":{"@type":"Organization","name":"HCC","sameAs":[]},"url":"https://www.hcc1203.top/posts/embedding/C-Memory/","image":["/img/embedding/memory/内存四区.png"],"thumbnailUrl":"/img/embedding/memory/内存四区.png"}</script>
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"HCC","sameAs":[]},"dateCreated":"2026-11-26T21:58:39+08:00","dateModified":"2026-12-10T20:35:55+08:00","datePublished":"2026-11-26T21:58:39+08:00","description":"C/C++ 中的内存管理、智能指针等内容","headline":"C/C++ 中的内存管理？看这一篇就够了","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.hcc1203.top/posts/embedding/C-Memory/"},"publisher":{"@type":"Organization","name":"HCC","sameAs":[]},"url":"https://www.hcc1203.top/posts/embedding/C-Memory/","image":["img/embedding/memory/内存四区.png"],"keywords":"嵌入式, C/C++","thumbnailUrl":"img/embedding/memory/内存四区.png"}</script>
   <style>
   @media (min-width: 1181px) {
     body[data-page-type="index"] .site-shell:not([data-regions~="rightbar"]) .site-main {
@@ -181,37 +183,223 @@
     
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E5%AD%A6%E4%B9%A0%E6%97%A5%E5%BF%97/">学习日志</a>
-</div><div class="right"><span class="cap reading">2129 字 · 预计阅读 8 分钟</span></div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-11-26T13:58:39.000Z">2026-11-26</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-11-26T13:59:20.000Z">2026-11-26</time></span></div>
+</div><div class="right"><span class="cap reading">6660 字 · 预计阅读 23 分钟</span></div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-11-26T13:58:39.000Z">2026-11-26</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-10T12:35:55.000Z">2026-12-10</time></span></div>
 </div></div>
     
     <div class="bottom only-title">
       
       <div class="text-area">
-        <h1 class="text title"><span>C/C++ 中的内存管理</span></h1>
+        <h1 class="text title"><span>C/C++ 中的内存管理？看这一篇就够了</span></h1>
         
       </div>
     </div>
     
   </div>
   </div></div>
-<article class="md-text content slide-up"><h2 id="内存四区"><a href="#内存四区" class="headerlink" title="内存四区" data-stellar-navigation=""></a>内存四区</h2><p>一个 C/C++ 编译的程序占用内存的四个区：</p>
+<article class="md-text content slide-up"><h2 id="一、进程内存布局"><a href="#一、进程内存布局" class="headerlink" title="一、进程内存布局" data-stellar-navigation=""></a>一、进程内存布局</h2><h3 id="1-1-虚拟地址空间"><a href="#1-1-虚拟地址空间" class="headerlink" title="1.1 虚拟地址空间" data-stellar-navigation=""></a>1.1 虚拟地址空间</h3><p>在具有 MMU 的现代 Linux 系统中，每个用户进程都拥有独立的虚拟地址空间。程序中打印出来的指针地址通常是虚拟地址，而非物理内存地址。CPU 通过 MMU，结合操作系统维护的页表，将虚拟地址转换为物理地址。</p>
+<p>虚拟内存主要解决以下问题：</p>
+<ul>
+<li>进程隔离：防止普通进程直接访问其他进程的私有内存。</li>
+<li>内存保护：设置页面的读、写、执行权限。</li>
+<li>地址统一：应用程序不必直接管理物理内存地址。</li>
+<li>按需分配：部分虚拟内存可以在实际访问时才建立物理页映射。</li>
+<li>内存共享：不同进程可以将虚拟地址映射到相同的物理页。</li>
+</ul>
+<h3 id="1-2-内存四区"><a href="#1-2-内存四区" class="headerlink" title="1.2 内存四区" data-stellar-navigation=""></a>1.2 内存四区</h3><p>一个 C/C++ 编译的程序占用内存的四个区：</p>
 <ul>
 <li><strong>栈区</strong>：由编译器生成相应指令，在程序运行时自动分配和释放，用于存储函数栈帧、部分函数参数、非静态局部变量、保存的寄存器及返回地址等。其管理方式遵循后进先出（LIFO）的原则，通常向低地址方向增长。</li>
 <li><strong>堆区</strong>：用于程序运行时的动态内存分配，由内存分配器负责管理。程序员可以通过 <code>malloc/free</code>、<code>new/delete</code> 等接口申请和释放内存。若申请的内存不再使用且未被释放，可能造成内存泄漏。在常见操作系统中，进程结束后，其占用的内存会被操作系统回收。传统堆区通常向高地址方向增长。注意，内存中的堆与数据结构中的堆是两个不同的概念。</li>
 <li><strong>全局区</strong>：又称全局静态数据区，用于存储全局变量和具有静态存储期的静态变量，其生命周期通常贯穿整个程序的运行过程。</li>
 <li><strong>代码区</strong>：存放函数体的二进制代码。</li>
 </ul>
-<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/memory/内存四区.png" alt="内存四区" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="733" height="401" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[217.1463,22.3119,93.5027,1]}" data-stellar-image-source="/img/embedding/memory/内存四区.png"></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="img/embedding/memory/内存四区.png" alt="内存四区" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></p>
 <p>让我们看看下面的代码：</p>
-<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/memory/代码分区.png" alt="代码分区" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="951" height="561" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[212.4293,28.9479,85.4406,1]}" data-stellar-image-source="/img/embedding/memory/代码分区.png"></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="img/embedding/memory/代码分区.png" alt="代码分区" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></p>
 <p>在常见的 C/C++ 程序虚拟地址空间中，传统堆区通常向高地址方向增长，栈区通常向低地址方向增长。内存区域的增长方向与区域内部对象的地址排列顺序是不同的概念。</p>
-<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/memory/堆向上栈向下.png" alt="堆向上栈向下" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="527" height="420" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[216.1764,23.6839,86.2669,1]}" data-stellar-image-source="/img/embedding/memory/堆向上栈向下.png"></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="img/embedding/memory/堆向上栈向下.png" alt="堆向上栈向下" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></p>
 <p>局部变量的声明顺序不决定其内存地址排列顺序。malloc 的调用顺序不决定其返回地址的大小关系。以上是针对常见 Linux、x86、ARM 平台而言的，C/C++ 语言标准本身并没有规定堆栈的增长方向。</p>
 <p>需要注意的是，在进程中，单个线程通常享有独立栈空间，但其堆空间和代码段、数据区都是所有线程共享的。</p>
-<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/memory/进程内存.png" alt="进程内存" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="811" height="543" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[164.5693,3.6999,15.2228,1]}" data-stellar-image-source="/img/embedding/memory/进程内存.png"></p>
-<h2 id="C-语言中动态内存管理"><a href="#C-语言中动态内存管理" class="headerlink" title="C 语言中动态内存管理" data-stellar-navigation=""></a>C 语言中动态内存管理</h2><p>C 语言为内存的分配和管理提供了几个函数。这些函数可以在 <stdlib.h> 头文件中找到。</stdlib.h></p>
-<h3 id="malloc"><a href="#malloc" class="headerlink" title="malloc()" data-stellar-navigation=""></a>malloc()</h3><p><code>malloc()</code> 函数用于在程序运行时动态申请指定字节大小的内存空间，<strong>通常在堆区进行分配</strong>。若分配成功，则返回指向该内存空间首地址的 <code>void *</code> 类型指针；若分配失败，则返回 NULL。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="img/embedding/memory/进程内存.png" alt="进程内存" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></p>
+<p>在 Linux 中，可以通过以下命令查看内存布局：</p>
+<figure class="highlight sh"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">g++ -g -O0 main.cpp -o main</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看各个段的大小</span></span><br><span class="line">size main</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 ELF 文件的节表</span></span><br><span class="line">readelf -S main</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看 ELF 文件的程序头</span></span><br><span class="line">readelf -l main</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看符号及其地址</span></span><br><span class="line">nm -C main</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看指定进程的虚拟内存映射</span></span><br><span class="line"><span class="built_in">cat</span> /proc/&lt;PID&gt;/maps</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看进程内存占用</span></span><br><span class="line">pmap -x &lt;PID&gt;</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="二、指针、引用、数组、const-和-sizeof"><a href="#二、指针、引用、数组、const-和-sizeof" class="headerlink" title="二、指针、引用、数组、const 和 sizeof" data-stellar-navigation=""></a>二、指针、引用、数组、const 和 sizeof</h2><h3 id="2-1-指针"><a href="#2-1-指针" class="headerlink" title="2.1 指针" data-stellar-navigation=""></a>2.1 指针</h3><p>指针是一个用于存储地址的对象，通过指针可以间接访问其他对象：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> a = <span class="number">10</span>;</span><br><span class="line"><span class="type">int</span>* p = &amp;a;</span><br><span class="line"></span><br><span class="line">*p = <span class="number">20</span>;</span><br></pre></td></tr></tbody></table></figure>
+<p>假设变量 a 的地址为 0x1000，那么指针 p 就指向了 0x1000，指针 p 自身的地址在 0x2000。在常见的 64 位 Linux 平台上，<code>sizeof(p)</code> 为 8 字节；32 位 STM32 平台上通常为 4 字节。</p>
+<h3 id="2-2-引用"><a href="#2-2-引用" class="headerlink" title="2.2 引用" data-stellar-navigation=""></a>2.2 引用</h3><p>引用可以理解为一个已有对象的别名:</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> a = <span class="number">10</span>;</span><br><span class="line"><span class="type">int</span>&amp; ref = a;</span><br><span class="line"></span><br><span class="line">ref = <span class="number">20</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 此时 a == 20</span></span><br></pre></td></tr></tbody></table></figure>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>指针</th>
+<th>左值引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否必须初始化</td>
+<td>否，但建议初始化</td>
+<td>是，普通局部引用</td>
+</tr>
+<tr>
+<td>能否表示空</td>
+<td>可以</td>
+<td>不存在合法的空引用</td>
+</tr>
+<tr>
+<td>能否重新绑定</td>
+<td>可以</td>
+<td>不可以</td>
+</tr>
+<tr>
+<td>访问方式</td>
+<td><code>*p</code></td>
+<td>直接访问</td>
+</tr>
+<tr>
+<td>是否支持指针运算</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>是否一定占用额外空间</td>
+<td>指针对象占用空间</td>
+<td>由编译器实现决定</td>
+</tr>
+<tr>
+<td>是否可能悬空</td>
+<td>是</td>
+<td>是</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>如下代码中：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> a = <span class="number">10</span>;</span><br><span class="line"><span class="type">int</span> b = <span class="number">20</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span>&amp; ref = a;</span><br><span class="line">ref = b;</span><br></pre></td></tr></tbody></table></figure>
+<p>这里并没有让 ref 重新绑定到 b，而是将 b 的值赋给 a。</p>
+<h3 id="2-3-数组与指针"><a href="#2-3-数组与指针" class="headerlink" title="2.3 数组与指针" data-stellar-navigation=""></a>2.3 数组与指针</h3><p>如下代码：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> arr[<span class="number">5</span>] = {<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>};</span><br><span class="line"><span class="type">int</span>* p = arr;</span><br></pre></td></tr></tbody></table></figure>
+<p>在这段代码中，p 指向了数组的首元素，指针加 1，并不是地址简单加 1 字节，而是移动一个元素的距离。假设 p 是指向 int 的指针，那么 p + n 对应的字节地址偏移量为：</p>
+<div class="has-jax">\[
+\Delta address=n\times sizeof(int)\]</div><p>注意，指针加减运算必须遵守数组边界规则，可以形成指向数组末尾之后一个位置的指针，但不能解引用该位置。</p>
+<p>在数组作为函数参数时，如下两代码是等价的：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">(<span class="type">int</span> arr[<span class="number">10</span>])</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="comment">// 此处 arr 实际上是 int* 类型</span></span><br><span class="line">    <span class="keyword">sizeof</span>(arr);</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">(<span class="type">int</span>* arr)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>因此在函数内部我们无法通过 <code>sizeof</code> 来获得原始数组长度，通常需要额外传入数组长度：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">(<span class="type">const</span> <span class="type">int</span>* arr, <span class="type">size_t</span> len)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">size_t</span> i = <span class="number">0</span>; i &lt; len; ++i)</span><br><span class="line">    {</span><br><span class="line">        <span class="comment">// 访问 arr[i]</span></span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>C++ 中还可以通过数组引用保留数组长度：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">template</span> &lt;<span class="type">size_t</span> N&gt;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">(<span class="type">int</span> (&amp;arr)[N])</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    std::cout &lt;&lt; N &lt;&lt; std::endl;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="2-4-const-关键字"><a href="#2-4-const-关键字" class="headerlink" title="2.4 const 关键字" data-stellar-navigation=""></a>2.4 const 关键字</h3><p>const 是 constant 的缩写，本意是不变的，不易改变的意思。在 C++ 中是用来修饰内置类型变量，自定义对象，成员函数，返回值，函数参数。C++ const 允许指定一个语义约束，编译器会强制实施这个约束，允许程序员告诉编译器某值是保持不变的。如果在编程中确实有某个值保持不变，就应该明确使用const，这样可以获得编译器的帮助。</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>声明</th>
+<th>能否修改所指对象</th>
+<th>能否修改指针指向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int* p</code></td>
+<td>可以</td>
+<td>可以</td>
+</tr>
+<tr>
+<td><code>const int* p</code></td>
+<td>不能通过 p 修改</td>
+<td>可以</td>
+</tr>
+<tr>
+<td><code>int const* p</code></td>
+<td>不能通过 p 修改</td>
+<td>可以</td>
+</tr>
+<tr>
+<td><code>int* const p</code></td>
+<td>可以</td>
+<td>不可以</td>
+</tr>
+<tr>
+<td><code>const int* const p</code></td>
+<td>不能通过 p 修改</td>
+<td>不可以</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>从变量名开始向外阅读，判断 const 修饰的是指针本身还是所指类型。</p>
+<h2 id="三、栈帧、参数传递、作用域与生命周期"><a href="#三、栈帧、参数传递、作用域与生命周期" class="headerlink" title="三、栈帧、参数传递、作用域与生命周期" data-stellar-navigation=""></a>三、栈帧、参数传递、作用域与生命周期</h2><p>栈帧是函数调用过程中用于保存本次调用相关信息的一块栈空间，例如</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">add</span><span class="params">(<span class="type">int</span> a, <span class="type">int</span> b)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="type">int</span> result = a + b;</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="type">int</span> x = <span class="number">10</span>;</span><br><span class="line">    <span class="type">int</span> y = <span class="number">20</span>;</span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> z = <span class="built_in">add</span>(x, y);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>当 CPU 执行到 add 函数时，需要暂时离开 main 函数，此时需要解决几个问题：</p>
+<ul>
+<li>如何将 x 和 y 的值传递给 add()？</li>
+<li>add() 中的局部变量 result 存放在哪里？</li>
+<li>如何避免 add() 破坏 main() 后续还需要使用的数据？</li>
+<li>add() 执行结束后，CPU 怎么知道应该回到哪里继续执行？</li>
+<li>add() 的返回值如何传递给 main()？</li>
+</ul>
+<p>为了支持这些操作，CPU、编译器和函数调用约定相互配合，利用寄存器和栈空间保存函数调用所需的信息。栈帧就是一次函数调用所使用的一块栈空间，用于保存该次调用所需的局部变量、寄存器、返回地址等信息（具体保存哪些内容取决于实际情况）。注意，栈帧对应的是一次函数调用，而不是一个函数。因此，递归调用同一个函数时，也可以产生多个独立的栈帧。</p>
+<p>作用域、存储期与生命周期是三个不同的概念。</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作用域 Scope</td>
+<td>名字在代码中的可见范围</td>
+</tr>
+<tr>
+<td>存储期 Storage Duration</td>
+<td>存储空间持续存在的时间</td>
+</tr>
+<tr>
+<td>生命周期 Lifetime</td>
+<td>对象在其存储空间中实际存在的时间</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>C++ 有四种主要存储期：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>存储期</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动存储期</td>
+<td>普通局部变量</td>
+</tr>
+<tr>
+<td>静态存储期</td>
+<td>全局变量、静态局部变量</td>
+</tr>
+<tr>
+<td>线程存储期</td>
+<td><code>thread_local</code> 变量</td>
+</tr>
+<tr>
+<td>动态存储期</td>
+<td>通过 <code>new</code> 创建的对象</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>如下代码：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="type">int</span> a = <span class="number">0</span>;</span><br><span class="line">    <span class="type">static</span> <span class="type">int</span> b = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">    ++a;</span><br><span class="line">    ++b;</span><br><span class="line"></span><br><span class="line">    std::cout &lt;&lt; a &lt;&lt; <span class="string">" "</span> &lt;&lt; b &lt;&lt; <span class="string">'\n'</span>;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="built_in">func</span>();  <span class="comment">// 1 1</span></span><br><span class="line">    <span class="built_in">func</span>();  <span class="comment">// 1 2</span></span><br><span class="line">    <span class="built_in">func</span>();  <span class="comment">// 1 3</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>a 和 b 都具有函数内部的作用域，但生命周期不同。a 在每次调用时创建，函数退出时结束生命周期；b 具有静态存储期，正常情况下会持续存在到程序结束。</p>
+<h2 id="四、C-语言中动态内存管理"><a href="#四、C-语言中动态内存管理" class="headerlink" title="四、C 语言中动态内存管理" data-stellar-navigation=""></a>四、C 语言中动态内存管理</h2><p>C 语言为内存的分配和管理提供了几个函数。这些函数可以在 <stdlib.h> 头文件中找到。</stdlib.h></p>
+<h3 id="4-1-malloc"><a href="#4-1-malloc" class="headerlink" title="4.1 malloc()" data-stellar-navigation=""></a>4.1 malloc()</h3><p><code>malloc()</code> 函数用于在程序运行时动态申请指定字节大小的内存空间，<strong>通常在堆区进行分配</strong>。若分配成功，则返回指向该内存空间首地址的 <code>void *</code> 类型指针；若分配失败，则返回 NULL。</p>
 <p>注意：</p>
 <ul>
 <li>malloc() 不会初始化申请的内存空间。</li>
@@ -220,16 +408,16 @@
 <li>malloc() 申请的是指定字节数的内存，而不是指定数量的元素。</li>
 </ul>
 <p>在有些情况下，程序在编译时无法确定需要多少内存，或者需要让数据在函数执行结束后继续存在。例如：创建动态大小的数组、创建动态数据结构、申请大容量缓冲区等等。</p>
-<h3 id="calloc"><a href="#calloc" class="headerlink" title="calloc()" data-stellar-navigation=""></a>calloc()</h3><p><code>calloc()</code> 函数用于分配 num 个长度为 size 的连续空间，并返回一个指向它的指针。calloc 会将所分配内存空间中的值初始化为0。</p>
-<h3 id="realloc"><a href="#realloc" class="headerlink" title="realloc()" data-stellar-navigation=""></a>realloc()</h3><p><code>realloc()</code> 函数可以调整已经开辟好的动态内存的大小，第一个参数是需要动态调整大小的动态内存的首地址，第二个参数是动态内存调整后的新大小。realloc 函数与上面两个函数一样，如果开辟成功就返回开辟好的内存的首地址，开辟失败则返回 NULL。realloc 函数调整动态内存大小的时候会有三种情况</p>
+<h3 id="4-2-calloc"><a href="#4-2-calloc" class="headerlink" title="4.2 calloc()" data-stellar-navigation=""></a>4.2 calloc()</h3><p><code>calloc()</code> 函数用于分配 num 个长度为 size 的连续空间，并返回一个指向它的指针。calloc 会将所分配内存空间中的值初始化为0。</p>
+<h3 id="4-3-realloc"><a href="#4-3-realloc" class="headerlink" title="4.3 realloc()" data-stellar-navigation=""></a>4.3 realloc()</h3><p><code>realloc()</code> 函数可以调整已经开辟好的动态内存的大小，第一个参数是需要动态调整大小的动态内存的首地址，第二个参数是动态内存调整后的新大小。realloc 函数与上面两个函数一样，如果开辟成功就返回开辟好的内存的首地址，开辟失败则返回 NULL。realloc 函数调整动态内存大小的时候会有三种情况</p>
 <ul>
 <li>1、原地扩。需扩展的空间后方有足够的空间可供扩展，此时，realloc 函数会直接原空间后方进行扩展，并返回该内存空间首地址。</li>
 <li>2、异地扩。需扩展的空间后方没有足够的空间可供扩展，此时，realloc 会在堆区中重新找一块满足要求的内存空间，把元空间内的数据拷贝到新空间中，并主动将原空间内存释放，返回新内存空间的首地址。</li>
 <li>3、扩充失败。需扩展的空间后方没有足够的空间可供扩展，并且堆区中也没有符合需要开辟的内存大小的空间。结果就是开辟内存失败，返回一个 NULL。</li>
 </ul>
-<h3 id="free"><a href="#free" class="headerlink" title="free()" data-stellar-navigation=""></a>free()</h3><p><code>free()</code> 函数的作用就是将上述三个函数申请的动态内存空间释放，其释放空间的大小取决于之前申请的内存空间的大小。</p>
-<h2 id="C-中的动态内存管理"><a href="#C-中的动态内存管理" class="headerlink" title="C++ 中的动态内存管理" data-stellar-navigation=""></a>C++ 中的动态内存管理</h2><p>C语言内存管理的方式在C++中可以继续使用。但有些地方就无能为力而且使用起来比较麻烦，因此C++又提出了自己的内存管理方式：通过new和delete操作符进行动态内存管理。</p>
-<h3 id="new-和-delete"><a href="#new-和-delete" class="headerlink" title="new 和 delete" data-stellar-navigation=""></a>new 和 delete</h3><p>可以使用以下代码申请和释放内存空间：</p>
+<h3 id="4-4-free"><a href="#4-4-free" class="headerlink" title="4.4 free()" data-stellar-navigation=""></a>4.4 free()</h3><p><code>free()</code> 函数的作用就是将上述三个函数申请的动态内存空间释放，其释放空间的大小取决于之前申请的内存空间的大小。</p>
+<h2 id="五、C-中的动态内存管理"><a href="#五、C-中的动态内存管理" class="headerlink" title="五、C++ 中的动态内存管理" data-stellar-navigation=""></a>五、C++ 中的动态内存管理</h2><p>C语言内存管理的方式在C++中可以继续使用。但有些地方就无能为力而且使用起来比较麻烦，因此C++又提出了自己的内存管理方式：通过new和delete操作符进行动态内存管理。</p>
+<h3 id="5-1-new-和-delete"><a href="#5-1-new-和-delete" class="headerlink" title="5.1 new 和 delete" data-stellar-navigation=""></a>5.1 new 和 delete</h3><p>可以使用以下代码申请和释放内存空间：</p>
 <figure class="highlight c++"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//动态申请单个int类型的空间</span></span><br><span class="line"><span class="type">int</span>* p1 = <span class="keyword">new</span> <span class="type">int</span>; <span class="comment">//申请</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">delete</span> p1; <span class="comment">//销毁</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//动态申请10个int类型的空间</span></span><br><span class="line"><span class="type">int</span>* p3 = <span class="keyword">new</span> <span class="type">int</span>[<span class="number">10</span>]; <span class="comment">//申请</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">delete</span>[] p3; <span class="comment">//销毁</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//动态申请单个int类型的空间并初始化为10</span></span><br><span class="line"><span class="type">int</span>* p5 = <span class="keyword">new</span> <span class="built_in">int</span>(<span class="number">10</span>); <span class="comment">//申请 + 赋值</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">delete</span> p5; <span class="comment">//销毁</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//动态申请10个int类型的空间并初始化为0到9</span></span><br><span class="line"><span class="type">int</span>* p7 = <span class="keyword">new</span> <span class="type">int</span>[<span class="number">10</span>]{<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>}; <span class="comment">//申请 + 赋值</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">delete</span>[] p7; <span class="comment">//销毁</span></span><br></pre></td></tr></tbody></table></figure>
 <p>总结一下：</p>
 <ul>
@@ -237,24 +425,226 @@
 <li>2、如果是自定义类型，区别很大，new 和 delete 分别是开空间 + 构造函数、析构函数 + 释放空间，而 malloc 和 free 仅仅是开空间和释放空间。</li>
 <li>3、建议在 C++ 中无论是内置类型还是自定义类型的申请和释放，尽量都使用 new 和 delete。</li>
 </ul>
-<h2 id="内存泄漏"><a href="#内存泄漏" class="headerlink" title="内存泄漏" data-stellar-navigation=""></a>内存泄漏</h2><p>内存泄漏是指因为疏忽或错误造成程序未能释放已经不再使用的内存的情况。内存泄漏并不是指内存在物理上的消失，而是应用程序分配某段内存后，因为设计错误，失去了对该段内存的控制，因而造成了内存的浪费。长期运行的程序出现内存泄漏，影响很大，如操作系统、后台服务等等，出现内存泄漏会导致响应越来越慢，最终卡死。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结" data-stellar-navigation=""></a>总结</h2><p>C/C++ 中的内存管理主要涉及内存区域划分、动态内存的申请与释放以及内存泄漏的预防。</p>
+<h3 id="5-2-对象构造与析构"><a href="#5-2-对象构造与析构" class="headerlink" title="5.2 对象构造与析构" data-stellar-navigation=""></a>5.2 对象构造与析构</h3><p>如下代码：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Motor</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="built_in">Motor</span>()</span><br><span class="line">    {</span><br><span class="line">        std::cout &lt;&lt; <span class="string">"Constructor\n"</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    ~<span class="built_in">Motor</span>()</span><br><span class="line">    {</span><br><span class="line">        std::cout &lt;&lt; <span class="string">"Destructor\n"</span>;</span><br><span class="line">    }</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    Motor* motor = <span class="keyword">new</span> <span class="built_in">Motor</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">delete</span> motor;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>在 <code>new Motor()</code> 时，operator new 分配原始内存，会使用 Motor() 构造对象并返回 Motor* 的对象指针。delete motor 时候会自动执行 ~Motor() 函数析构对象，然后 operator delete 释放原始内存。</p>
+<p>我们也可以使用 Placement new 在已经分配好的内存中构造对象，如下代码所示：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;new&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Motor</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="built_in">Motor</span>() {}</span><br><span class="line">    ~<span class="built_in">Motor</span>() {}</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">alignas</span>(Motor) <span class="type">unsigned</span> <span class="type">char</span> buffer[<span class="keyword">sizeof</span>(Motor)];</span><br><span class="line"></span><br><span class="line">    Motor* motor = <span class="keyword">new</span> (buffer) <span class="built_in">Motor</span>();</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 使用 motor</span></span><br><span class="line"></span><br><span class="line">    motor-&gt;~<span class="built_in">Motor</span>();</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>这里没有通过普通 new 申请新的动态内存，而是在 buffer 对应的存储空间中构造 Motor 对象。使用结束后需要显式调用析构函数，不能对 motor 使用普通 delete。Placement new 常用于内存池、对象池、自定义分配器等场景。</p>
+<h2 id="六、深拷贝、浅拷贝与移动语义"><a href="#六、深拷贝、浅拷贝与移动语义" class="headerlink" title="六、深拷贝、浅拷贝与移动语义" data-stellar-navigation=""></a>六、深拷贝、浅拷贝与移动语义</h2><h3 id="6-1-浅拷贝"><a href="#6-1-浅拷贝" class="headerlink" title="6.1 浅拷贝" data-stellar-navigation=""></a>6.1 浅拷贝</h3><p>浅拷贝是指复制对象的成员值，但不进一步复制指针成员所指向的资源。</p>
+<p>对于普通的非联合类，编译器隐式定义的拷贝构造函数和拷贝赋值运算符通常会对基类和非静态成员进行逐成员拷贝。</p>
 <ul>
-<li>内存区域划分：程序的内存空间通常可以划分为栈区、堆区、全局静态区、代码区等。栈区用于管理函数栈帧和部分局部变量，堆区用于动态内存分配，全局静态区用于存储全局变量和静态变量，代码区用于存储可执行机器指令。</li>
-<li>C 语言动态内存管理：通过 malloc()、calloc()、realloc() 和 free() 实现动态内存的申请、初始化、调整和释放。</li>
-<li>C++ 动态内存管理：通过 new 和 delete 实现动态内存管理，不仅能够申请和释放内存，还能够完成对象的构造和析构。</li>
-<li>内存安全：动态申请的内存应及时释放，避免出现内存泄漏、野指针、重复释放、越界访问等问题。</li>
+<li>普通数据类型：复制变量的值。</li>
+<li>裸指针类型：复制指针保存的地址，而不是指针指向的内容。</li>
+<li>类类型：调用对应成员的拷贝构造函数或拷贝赋值运算符。</li>
 </ul>
-<p>在实际开发中，应保证内存申请与释放方式相匹配，不能混用 malloc/free、new/delete 和 new[]/delete[]。现代 C++ 更推荐采用 RAII 机制，通过智能指针（std::unique_ptr、std::shared_ptr）和 STL 容器（如 std::vector）自动管理资源，减少手动管理内存带来的风险。</p>
-<p>对于嵌入式系统和实时控制程序，还应充分考虑动态内存分配带来的内存碎片、分配失败和执行时间不确定等问题，尽量在初始化阶段完成内存分配，避免在实时控制循环中频繁申请和释放内存。</p>
-<p>内存管理的核心不仅是如何申请和释放内存，更重要的是明确内存的所有权、生命周期以及访问边界，从而保证程序的安全性、稳定性和可靠性。</p>
+<p>假设存在一个管理动态数组的类：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Buffer</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="type">int</span>* data;</span><br><span class="line"></span><br><span class="line">    <span class="built_in">Buffer</span>()</span><br><span class="line">    {</span><br><span class="line">        data = <span class="keyword">new</span> <span class="type">int</span>[<span class="number">10</span>];</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    ~<span class="built_in">Buffer</span>()</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">delete</span>[] data;</span><br><span class="line">    }</span><br><span class="line">};</span><br></pre></td></tr></tbody></table></figure>
+<p>执行以下操作：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Buffer a;</span><br><span class="line">Buffer b = a;</span><br></pre></td></tr></tbody></table></figure>
+<p>由于没有自定义拷贝构造函数，编译器生成的拷贝构造函数会对成员进行逐个拷贝。对于指针成员 data，拷贝的是指针保存的地址，而不是指向的数组。因此<strong>对象 a 和对象 b 中的 data 指针指向同一块动态内存</strong>，这就是浅拷贝。浅拷贝可能存在以下问题：</p>
+<ul>
+<li>修改 a.data 指向的数组时，b 看到的内容也会发生改变。</li>
+<li>a 析构后，b.data 成为悬空指针。</li>
+<li>b 再次析构时，可能重复释放内存。</li>
+</ul>
+<h3 id="6-2-深拷贝"><a href="#6-2-深拷贝" class="headerlink" title="6.2 深拷贝" data-stellar-navigation=""></a>6.2 深拷贝</h3><p>深拷贝是指在复制对象时，不仅复制对象自身的成员，还为需要独立拥有的资源申请新的存储空间，并复制原始资源中的内容，使两个对象拥有相互独立的资源。</p>
+<p>例如：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Buffer a;</span><br><span class="line">a.data[<span class="number">0</span>] = <span class="number">100</span>;</span><br><span class="line"></span><br><span class="line">Buffer b = a;</span><br></pre></td></tr></tbody></table></figure>
+<p>如果采用深拷贝，那么 b 会拥有一块新的堆内存，而不是直接指向 a 所管理的堆内存。深拷贝的完整实现需要显式实现拷贝构造函数、拷贝赋值运算符和析构函数。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;algorithm&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Buffer</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="type">int</span>* data;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 默认构造函数</span></span><br><span class="line">    <span class="built_in">Buffer</span>()</span><br><span class="line">        : <span class="built_in">data</span>(<span class="keyword">new</span> <span class="type">int</span>[<span class="number">10</span>]{})</span><br><span class="line">    {</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 拷贝构造函数</span></span><br><span class="line">    <span class="built_in">Buffer</span>(<span class="type">const</span> Buffer&amp; other)</span><br><span class="line">        : <span class="built_in">data</span>(<span class="keyword">new</span> <span class="type">int</span>[<span class="number">10</span>])</span><br><span class="line">    {</span><br><span class="line">        std::<span class="built_in">copy_n</span>(other.data, <span class="number">10</span>, data);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 拷贝赋值运算符</span></span><br><span class="line">    Buffer&amp; <span class="keyword">operator</span>=(<span class="type">const</span> Buffer&amp; other)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">if</span> (<span class="keyword">this</span> == &amp;other)</span><br><span class="line">        {</span><br><span class="line">            <span class="keyword">return</span> *<span class="keyword">this</span>;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        <span class="type">int</span>* tmp = <span class="keyword">new</span> <span class="type">int</span>[<span class="number">10</span>];</span><br><span class="line"></span><br><span class="line">        std::<span class="built_in">copy_n</span>(other.data, <span class="number">10</span>, tmp);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">delete</span>[] data;</span><br><span class="line"></span><br><span class="line">        data = tmp;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> *<span class="keyword">this</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 析构函数</span></span><br><span class="line">    ~<span class="built_in">Buffer</span>()</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">delete</span>[] data;</span><br><span class="line">    }</span><br><span class="line">};</span><br></pre></td></tr></tbody></table></figure>
+<p>拷贝构造函数用于根据一个已经存在的对象初始化一个新的对象：</p>
+<figure class="highlight c++"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Buffer a;</span><br><span class="line"></span><br><span class="line">Buffer b = a;   <span class="comment">// 拷贝构造</span></span><br><span class="line"><span class="function">Buffer <span class="title">c</span><span class="params">(a)</span></span>;    <span class="comment">// 拷贝构造</span></span><br><span class="line">Buffer d{a};    <span class="comment">// 拷贝构造</span></span><br></pre></td></tr></tbody></table></figure>
+<p>这三种写法都会调用上面的拷贝构造函数，首先会为新对象 b 申请资源，接着赋值 a 中的数组内容给 b。</p>
+<p>拷贝赋值运算符用于将一个已经存在的对象的内容复制给另一个已经存在的对象。执行赋值之前，b 已经通过默认构造函数申请了一块堆内存。因此，拷贝赋值除了需要复制资源，还必须妥善处理目标对象原来的资源。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Buffer a;</span><br><span class="line">Buffer b;</span><br><span class="line"></span><br><span class="line">b = a;   <span class="comment">// 拷贝赋值</span></span><br></pre></td></tr></tbody></table></figure>
+<p>首先会检查是否为自赋值，如果是就直接返回，第二部会申请新的堆内存，第三步复制源对象的数据到 tmp 指向的新内存中，第四步释放目标对象的旧资源，也就是 b 原来管理的内存，第五步让 b 接管原来 tmp 指向的内存，最后返回当前对象的引用。</p>
+<p>先申请内存，后释放内存可以避免在内存申请失败的情况下原来的 b.data 变成悬空指针。</p>
+<h3 id="6-3-移动语义"><a href="#6-3-移动语义" class="headerlink" title="6.3 移动语义" data-stellar-navigation=""></a>6.3 移动语义</h3><p>深拷贝虽然解决了资源独立性问题，但复制大量数据可能具有较高开销。假设一个对象管理 100 MB 的动态内存，如果只是将资源转交给另一个对象，并没有必要重新分配并复制全部数据。移动语义的核心思想是：转移资源所有权，而不是复制资源本身。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;cstddef&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;utility&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Buffer</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">    <span class="type">int</span>* data;</span><br><span class="line">    std::<span class="type">size_t</span> size;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="keyword">explicit</span> <span class="title">Buffer</span><span class="params">(std::<span class="type">size_t</span> n)</span></span></span><br><span class="line"><span class="function">        : data(new int[n]{</span>}), <span class="built_in">size</span>(n)</span><br><span class="line">    {</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 禁止拷贝</span></span><br><span class="line">    <span class="built_in">Buffer</span>(<span class="type">const</span> Buffer&amp;) = <span class="keyword">delete</span>;</span><br><span class="line">    Buffer&amp; <span class="keyword">operator</span>=(<span class="type">const</span> Buffer&amp;) = <span class="keyword">delete</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 移动构造</span></span><br><span class="line">    <span class="built_in">Buffer</span>(Buffer&amp;&amp; other) <span class="keyword">noexcept</span></span><br><span class="line">        : <span class="built_in">data</span>(other.data), <span class="built_in">size</span>(other.size)</span><br><span class="line">    {</span><br><span class="line">        other.data = <span class="literal">nullptr</span>;</span><br><span class="line">        other.size = <span class="number">0</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 移动赋值</span></span><br><span class="line">    Buffer&amp; <span class="keyword">operator</span>=(Buffer&amp;&amp; other) <span class="keyword">noexcept</span></span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">if</span> (<span class="keyword">this</span> != &amp;other)</span><br><span class="line">        {</span><br><span class="line">            <span class="keyword">delete</span>[] data;</span><br><span class="line"></span><br><span class="line">            data = other.data;</span><br><span class="line">            size = other.size;</span><br><span class="line"></span><br><span class="line">            other.data = <span class="literal">nullptr</span>;</span><br><span class="line">            other.size = <span class="number">0</span>;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> *<span class="keyword">this</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    ~<span class="built_in">Buffer</span>()</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">delete</span>[] data;</span><br><span class="line">    }</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line"><span class="function">Buffer <span class="title">a</span><span class="params">(<span class="number">1000000</span>)</span></span>;</span><br><span class="line"></span><br><span class="line">Buffer b = std::<span class="built_in">move</span>(a);</span><br></pre></td></tr></tbody></table></figure>
+<p>在这里，对象 a 所指向的内存空间被转移给了对象 b 管理，这就是移动语义，解决了深拷贝占用内存大的问题。</p>
+<h2 id="七、RAII-与智能指针"><a href="#七、RAII-与智能指针" class="headerlink" title="七、RAII 与智能指针" data-stellar-navigation=""></a>七、RAII 与智能指针</h2><h3 id="7-1-RAII"><a href="#7-1-RAII" class="headerlink" title="7.1 RAII" data-stellar-navigation=""></a>7.1 RAII</h3><p>RAII 全称 Resource Acquisition Is Initialization，即资源获取初始化。其核心思想是，将资源的所有权绑定到对象的生命周期，在对象构造或初始化时获得资源，在析构时自动释放资源。RAII 管理的不仅是动态内存，还包括文件描述符、Socket、互斥锁、设备句柄等资源。例如：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    std::mutex mtx;</span><br><span class="line"></span><br><span class="line">    <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 临界区操作</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p><code>std::lock_guard&lt;std::mutex&gt; lock(mtx);</code>这一行是创建了一个对象，然后在这个函数结束的时候这个对象会自动析构，在这个类的析构函数中会解锁，于是实现了自动解锁。即使函数提前返回，或者在正常异常栈展开过程中退出作用域，也能够自动释放锁。如果使用如下的传统写法，可能会导致锁无法正常释放：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">std::mutex mtx;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    mtx.<span class="built_in">lock</span>();</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 临界区操作</span></span><br><span class="line"></span><br><span class="line">    mtx.<span class="built_in">unlock</span>();</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="7-2-unique-ptr"><a href="#7-2-unique-ptr" class="headerlink" title="7.2 unique_ptr" data-stellar-navigation=""></a>7.2 unique_ptr</h3><p>谈论智能指针，我们需要先搞清楚两个概念：</p>
+<ul>
+<li>访问权：可以通过指针访问对象。</li>
+<li>所有权：负责管理对象的生命周期，并在适当的时候释放资源。</li>
+</ul>
+<p><code>std::unique_ptr</code> 表示独占所有权，并且不需要手动执行 delete，这类智能指针禁止拷贝，允许移动：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;memory&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> p = std::<span class="built_in">make_unique</span>&lt;<span class="type">int</span>&gt;(<span class="number">100</span>);</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">func</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">auto</span> p = std::<span class="built_in">make_unique</span>&lt;<span class="type">int</span>&gt;(<span class="number">100</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (*p == <span class="number">100</span>)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">return</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}  <span class="comment">// 自动释放</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> p1 = std::<span class="built_in">make_unique</span>&lt;<span class="type">int</span>&gt;(<span class="number">10</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// auto p2 = p1;  错误</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> p2 = std::<span class="built_in">move</span>(p1);</span><br><span class="line"></span><br><span class="line"><span class="comment">// p1 == nullptr</span></span><br><span class="line"><span class="comment">// p2 拥有对象</span></span><br></pre></td></tr></tbody></table></figure>
+<p>一些 unique_ptr 的常见接口如下：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>接口</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get()</code></td>
+<td>获取裸指针，不转移所有权</td>
+</tr>
+<tr>
+<td><code>release()</code></td>
+<td>放弃所有权，返回裸指针，不释放对象</td>
+</tr>
+<tr>
+<td><code>reset()</code></td>
+<td>释放当前对象，可以接管新对象</td>
+</tr>
+<tr>
+<td><code>operator*</code></td>
+<td>访问对象</td>
+</tr>
+<tr>
+<td><code>operator-&gt;</code></td>
+<td>访问对象成员</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="7-3-shared-ptr"><a href="#7-3-shared-ptr" class="headerlink" title="7.3 shared_ptr" data-stellar-navigation=""></a>7.3 shared_ptr</h3><p><code>std::shared_ptr</code> 表示共享所有权，内部通常包含指向被管理对象的指针以及指向控制块的指针。控制块记录强引用数量、弱引用相关信息和资源释放所需的信息。使用方式如下：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> p1 = std::<span class="built_in">make_shared</span>&lt;<span class="type">int</span>&gt;(<span class="number">100</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> p2 = p1;</span><br><span class="line"></span><br><span class="line">std::cout &lt;&lt; p1.<span class="built_in">use_count</span>();  <span class="comment">// 2</span></span><br><span class="line"></span><br><span class="line">p1.<span class="built_in">reset</span>();</span><br><span class="line"></span><br><span class="line">std::cout &lt;&lt; p2.<span class="built_in">use_count</span>();  <span class="comment">// 1</span></span><br><span class="line"></span><br><span class="line">p2.<span class="built_in">reset</span>();  <span class="comment">// 销毁对象</span></span><br></pre></td></tr></tbody></table></figure>
+<p>对于共享指针有几个重点：</p>
+<p>一、引用计数的并发安全不等于对象的线程安全。</p>
+<p>不同的 shared_ptr 实例可以安全地共享同一个控制块，但多个线程同时修改其指向的对象时，仍然可能发生数据竞争。多个线程并发修改同一个 shared_ptr 实例，也需要相应的同步机制。</p>
+<p>二、不能使用同一个裸指针分别构造多个独立的共享指针：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span>* raw = <span class="keyword">new</span> <span class="built_in">int</span>(<span class="number">100</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 错误</span></span><br><span class="line"><span class="function">std::shared_ptr&lt;<span class="type">int</span>&gt; <span class="title">p1</span><span class="params">(raw)</span></span>;</span><br><span class="line"><span class="function">std::shared_ptr&lt;<span class="type">int</span>&gt; <span class="title">p2</span><span class="params">(raw)</span></span>;  </span><br><span class="line"></span><br><span class="line"></span><br><span class="line">正确</span><br><span class="line"><span class="keyword">auto</span> p1 = std::<span class="built_in">make_shared</span>&lt;<span class="type">int</span>&gt;(<span class="number">100</span>);</span><br><span class="line"><span class="keyword">auto</span> p2 = p1;</span><br></pre></td></tr></tbody></table></figure>
+<p>三，make_shared 通常能够合并对象与控制块的内存分配。</p>
+<p>相比直接使用 <code>shared_ptr&lt;T&gt;(new T)</code>，它通常具有更好的分配效率和内存局部性。但如果还有弱引用存在，合并分配的存储空间可能在对象析构后继续保留，直到控制块能够释放。</p>
+<h3 id="7-4-weak-ptr"><a href="#7-4-weak-ptr" class="headerlink" title="7.4 weak_ptr" data-stellar-navigation=""></a>7.4 weak_ptr</h3><p>假设现在有一个共享智能指针：<code>auto p = std::make_shared&lt;int&gt;(100);</code>，另一个模块希望访问这个对象，但是不负责管理他的生命周期，此时有三种选择：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>能否访问对象</th>
+<th>是否延长对象生命周期</th>
+<th>能否判断对象是否已销毁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>裸指针 <code>int*</code></td>
+<td>可以（对象仍有效时）</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>shared_ptr</code></td>
+<td>可以</td>
+<td>是</td>
+<td>持有期间对象不会被销毁</td>
+</tr>
+<tr>
+<td><code>weak_ptr</code></td>
+<td>需要通过 <code>lock()</code></td>
+<td>否</td>
+<td>可以</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> p = std::<span class="built_in">make_shared</span>&lt;<span class="type">int</span>&gt;(<span class="number">100</span>);</span><br><span class="line">std::weak_ptr&lt;<span class="type">int</span>&gt; wp = p;</span><br></pre></td></tr></tbody></table></figure>
+<p>此时，p 拥有对象的所有权，而 wp 只是观察这个对象，控制块的强引用数量为 1,弱引用数量也为 1。但是当 p 销毁后，控制块强引用数量变为 0，被管理的对象会被销毁，此时只有 wp 观察它，此时控制块仍然存在，可以判断对象是否还有效。</p>
+<p>weak_ptr 有以下两个常用接口：</p>
+<p>lock()：获取共享所有权。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> p = std::<span class="built_in">make_shared</span>&lt;<span class="type">int</span>&gt;(<span class="number">100</span>);</span><br><span class="line">std::weak_ptr&lt;<span class="type">int</span>&gt; wp = p;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">auto</span> sp = wp.<span class="built_in">lock</span>())</span><br><span class="line">{</span><br><span class="line">    std::cout &lt;&lt; *sp &lt;&lt; std::endl;</span><br><span class="line">}</span><br><span class="line"><span class="keyword">else</span></span><br><span class="line">{</span><br><span class="line">    std::cout &lt;&lt; <span class="string">"对象已经被销毁"</span> &lt;&lt; std::endl;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>如果对象仍然存在，lock() 会返回一个有效的 shared_ptr，并增加强引用计数。如果对象已经被销毁，则返回一个空的 shared_ptr。sp 是一个局部 shared_ptr 对象，在 if 语句的作用域内持有资源所有权，保证对象在使用期间不会被销毁。退出作用域后，sp 自动析构，强引用计数减一。</p>
+<p>use_count()：获取强引用计数</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> p = std::<span class="built_in">make_shared</span>&lt;<span class="type">int</span>&gt;(<span class="number">100</span>);</span><br><span class="line"></span><br><span class="line">std::weak_ptr&lt;<span class="type">int</span>&gt; wp = p;</span><br><span class="line"></span><br><span class="line">std::cout &lt;&lt; wp.<span class="built_in">use_count</span>();  <span class="comment">// 1</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> q = p;</span><br><span class="line"></span><br><span class="line">std::cout &lt;&lt; wp.<span class="built_in">use_count</span>();  <span class="comment">// 2</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> sp = wp.<span class="built_in">lock</span>();</span><br><span class="line"></span><br><span class="line">std::cout &lt;&lt; wp.<span class="built_in">use_count</span>();  <span class="comment">// 3</span></span><br></pre></td></tr></tbody></table></figure>
+<p>注意，use_count() 获取的是强引用计数，而不是 weak_ptr 的数量。在多线程环境中，该计数只能反映某一时刻的状态，不适合作为线程同步依据。</p>
+<h3 id="三种智能指针对比"><a href="#三种智能指针对比" class="headerlink" title="三种智能指针对比" data-stellar-navigation=""></a>三种智能指针对比</h3><div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th><code>unique_ptr</code></th>
+<th><code>shared_ptr</code></th>
+<th><code>weak_ptr</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有权</td>
+<td>独占</td>
+<td>共享</td>
+<td>无</td>
+</tr>
+<tr>
+<td>是否允许拷贝</td>
+<td>否</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>是否允许移动</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>是否具有引用计数机制</td>
+<td>否</td>
+<td>是</td>
+<td>依赖共享控制块</td>
+</tr>
+<tr>
+<td>是否增加强引用计数</td>
+<td>不涉及</td>
+<td>是（拷贝时）</td>
+<td>否</td>
+</tr>
+<tr>
+<td>是否可以直接解引用</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>是否延长资源生命周期</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>是否负责销毁对象</td>
+<td>是</td>
+<td>最后一个所有者负责</td>
+<td>否</td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>独占资源</td>
+<td>共享资源</td>
+<td>观察资源</td>
+</tr>
+<tr>
+<td>能否解决循环引用</td>
+<td>不涉及共享计数</td>
+<td>不能自行解决</td>
+<td>可以</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="八、常见内存错误"><a href="#八、常见内存错误" class="headerlink" title="八、常见内存错误" data-stellar-navigation=""></a>八、常见内存错误</h2><p>野指针：通常指指针未初始化，保存了不确定地址的指针。</p>
+<p>空指针：空指针不指向任何有效对象。</p>
+<p>悬空指针：悬空指针指向生命周期已经结束的对象。</p>
+<p>越界访问：访问数组范围以外的空间，可能覆盖其他变量、破坏分配器管理信息、引发程序崩溃，或者产生难以复现的异常行为。程序没有崩溃，并不代表代码不存在内存错误。</p>
+<p>内存泄漏：程序申请了动态内存，但不再需要该内存时没有正确释放。</p>
+<p>重复释放：多次释放相同的空间。</p>
 </article>
-
+<div class="article-tags slide-up"><a class="tag" href="/tags/C-C/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>C/C++</a><a class="tag" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>嵌入式</a></div>
 
 
   <div class="article-share slide-up" id="share">
     <div class="body">
-      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F&amp;title=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%20-%20HCC's%20Blog&amp;summary=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%20-%20HCC's%20Blog&amp;url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F&amp;text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%20-%20HCC's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%20-%20HCC's%20Blog%0Ahttps%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%20-%20HCC's%20Blog&amp;body=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F&amp;title=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%EF%BC%9F%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86%20-%20HCC's%20Blog&amp;summary=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%E3%80%81%E6%99%BA%E8%83%BD%E6%8C%87%E9%92%88%E7%AD%89%E5%86%85%E5%AE%B9" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%EF%BC%9F%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86%20-%20HCC's%20Blog&amp;url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F&amp;text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%EF%BC%9F%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86%20-%20HCC's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%EF%BC%9F%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86%20-%20HCC's%20Blog%0Ahttps%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%EF%BC%9F%E7%9C%8B%E8%BF%99%E4%B8%80%E7%AF%87%E5%B0%B1%E5%A4%9F%E4%BA%86%20-%20HCC's%20Blog&amp;body=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
       <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC-Memory%2F" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div>
     </div>
   </div>
@@ -286,7 +676,7 @@
       <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
     </div>
   
-  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%86%85%E5%AD%98%E5%9B%9B%E5%8C%BA" data-stellar-navigation=""><span class="toc-text">内存四区</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#C-%E8%AF%AD%E8%A8%80%E4%B8%AD%E5%8A%A8%E6%80%81%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86" data-stellar-navigation=""><span class="toc-text">C 语言中动态内存管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#malloc" data-stellar-navigation=""><span class="toc-text">malloc()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#calloc" data-stellar-navigation=""><span class="toc-text">calloc()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#realloc" data-stellar-navigation=""><span class="toc-text">realloc()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#free" data-stellar-navigation=""><span class="toc-text">free()</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#C-%E4%B8%AD%E7%9A%84%E5%8A%A8%E6%80%81%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86" data-stellar-navigation=""><span class="toc-text">C++ 中的动态内存管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#new-%E5%92%8C-delete" data-stellar-navigation=""><span class="toc-text">new 和 delete</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F" data-stellar-navigation=""><span class="toc-text">内存泄漏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E6%80%BB%E7%BB%93" data-stellar-navigation=""><span class="toc-text">总结</span></a></li></ol></div>
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%80%E3%80%81%E8%BF%9B%E7%A8%8B%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80" data-stellar-navigation=""><span class="toc-text">一、进程内存布局</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-1-%E8%99%9A%E6%8B%9F%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4" data-stellar-navigation=""><span class="toc-text">1.1 虚拟地址空间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-2-%E5%86%85%E5%AD%98%E5%9B%9B%E5%8C%BA" data-stellar-navigation=""><span class="toc-text">1.2 内存四区</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%8C%E3%80%81%E6%8C%87%E9%92%88%E3%80%81%E5%BC%95%E7%94%A8%E3%80%81%E6%95%B0%E7%BB%84%E3%80%81const-%E5%92%8C-sizeof" data-stellar-navigation=""><span class="toc-text">二、指针、引用、数组、const 和 sizeof</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-1-%E6%8C%87%E9%92%88" data-stellar-navigation=""><span class="toc-text">2.1 指针</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-2-%E5%BC%95%E7%94%A8" data-stellar-navigation=""><span class="toc-text">2.2 引用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-3-%E6%95%B0%E7%BB%84%E4%B8%8E%E6%8C%87%E9%92%88" data-stellar-navigation=""><span class="toc-text">2.3 数组与指针</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-4-const-%E5%85%B3%E9%94%AE%E5%AD%97" data-stellar-navigation=""><span class="toc-text">2.4 const 关键字</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%89%E3%80%81%E6%A0%88%E5%B8%A7%E3%80%81%E5%8F%82%E6%95%B0%E4%BC%A0%E9%80%92%E3%80%81%E4%BD%9C%E7%94%A8%E5%9F%9F%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F" data-stellar-navigation=""><span class="toc-text">三、栈帧、参数传递、作用域与生命周期</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%9B%9B%E3%80%81C-%E8%AF%AD%E8%A8%80%E4%B8%AD%E5%8A%A8%E6%80%81%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86" data-stellar-navigation=""><span class="toc-text">四、C 语言中动态内存管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-1-malloc" data-stellar-navigation=""><span class="toc-text">4.1 malloc()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-2-calloc" data-stellar-navigation=""><span class="toc-text">4.2 calloc()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-3-realloc" data-stellar-navigation=""><span class="toc-text">4.3 realloc()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-4-free" data-stellar-navigation=""><span class="toc-text">4.4 free()</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%94%E3%80%81C-%E4%B8%AD%E7%9A%84%E5%8A%A8%E6%80%81%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86" data-stellar-navigation=""><span class="toc-text">五、C++ 中的动态内存管理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-1-new-%E5%92%8C-delete" data-stellar-navigation=""><span class="toc-text">5.1 new 和 delete</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-2-%E5%AF%B9%E8%B1%A1%E6%9E%84%E9%80%A0%E4%B8%8E%E6%9E%90%E6%9E%84" data-stellar-navigation=""><span class="toc-text">5.2 对象构造与析构</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AD%E3%80%81%E6%B7%B1%E6%8B%B7%E8%B4%9D%E3%80%81%E6%B5%85%E6%8B%B7%E8%B4%9D%E4%B8%8E%E7%A7%BB%E5%8A%A8%E8%AF%AD%E4%B9%89" data-stellar-navigation=""><span class="toc-text">六、深拷贝、浅拷贝与移动语义</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#6-1-%E6%B5%85%E6%8B%B7%E8%B4%9D" data-stellar-navigation=""><span class="toc-text">6.1 浅拷贝</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#6-2-%E6%B7%B1%E6%8B%B7%E8%B4%9D" data-stellar-navigation=""><span class="toc-text">6.2 深拷贝</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#6-3-%E7%A7%BB%E5%8A%A8%E8%AF%AD%E4%B9%89" data-stellar-navigation=""><span class="toc-text">6.3 移动语义</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%83%E3%80%81RAII-%E4%B8%8E%E6%99%BA%E8%83%BD%E6%8C%87%E9%92%88" data-stellar-navigation=""><span class="toc-text">七、RAII 与智能指针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-1-RAII" data-stellar-navigation=""><span class="toc-text">7.1 RAII</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-2-unique-ptr" data-stellar-navigation=""><span class="toc-text">7.2 unique_ptr</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-3-shared-ptr" data-stellar-navigation=""><span class="toc-text">7.3 shared_ptr</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-4-weak-ptr" data-stellar-navigation=""><span class="toc-text">7.4 weak_ptr</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%B8%89%E7%A7%8D%E6%99%BA%E8%83%BD%E6%8C%87%E9%92%88%E5%AF%B9%E6%AF%94" data-stellar-navigation=""><span class="toc-text">三种智能指针对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AB%E3%80%81%E5%B8%B8%E8%A7%81%E5%86%85%E5%AD%98%E9%94%99%E8%AF%AF" data-stellar-navigation=""><span class="toc-text">八、常见内存错误</span></a></li></ol></div>
   <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
 </widget>
 
@@ -365,4 +755,4 @@
 <script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
 </div>
 
-<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"https://www.hcc1203.top/posts/embedding/C-Memory/","signature":"3ac69eb1ea47a9202a4f2754a8a3354ea645f1c23fd2f6972327e11e071d7aeb"}</script></body></html>
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"https://www.hcc1203.top/posts/embedding/C-Memory/","signature":"e9d9686a8fc8c8bf95838222fccaadd1731837a8e38c80d9d294f9d2894d3a95"}</script></body></html>
