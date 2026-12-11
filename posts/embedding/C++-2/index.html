@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta="">C/C++ 中的并发编程 - HCC's Blog</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="C/C++ 中的并发编程" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="C/C++ 中的并发编程" data-stellar-page-meta="">
+<meta property="og:url" content="https://www.hcc1203.top/posts/embedding/C++-2/" data-stellar-page-meta="">
+<meta property="og:site_name" content="HCC's Blog" data-stellar-page-meta="">
+<meta property="og:description" content="C/C++ 中的并发编程" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="https://www.hcc1203.top/img/embedding/C++/join%E5%87%BD%E6%95%B0.png" data-stellar-page-meta="">
+<meta property="article:author" content="HCC" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-11T13:11:39.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-11T16:09:19.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="C/C++" data-stellar-page-meta="">
+<meta property="article:tag" content="嵌入式" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary" data-stellar-page-meta="">
+<meta name="twitter:image" content="https://www.hcc1203.top/img/embedding/C++/join%E5%87%BD%E6%95%B0.png" data-stellar-page-meta=""><meta name="twitter:title" content="C/C++ 中的并发编程" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="嵌入式,C/C++" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"HCC","sameAs":[]},"dateCreated":"2026-12-11T21:11:39+08:00","dateModified":"2026-12-12T00:09:19+08:00","datePublished":"2026-12-11T21:11:39+08:00","description":"C/C++ 中的并发编程","headline":"C/C++ 中的并发编程","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.hcc1203.top/posts/embedding/C++-2/"},"publisher":{"@type":"Organization","name":"HCC","sameAs":[]},"url":"https://www.hcc1203.top/posts/embedding/C++-2/","image":["/img/embedding/C++/join函数.png"],"keywords":"嵌入式, C/C++","thumbnailUrl":"/img/embedding/C++/join函数.png"}</script>
+  <style>
+  @media (min-width: 1181px) {
+    body[data-page-type="index"] .site-shell:not([data-regions~="rightbar"]) .site-main {
+      max-width: var(--width-main-wiki-list);
+    }
+  }
+
+  .post-list.post .post-card .post-title {
+    text-wrap: balance;
+  }
+</style>
+
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="story" data-text-indent=""><div data-stellar-runtime-region="" id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region="" id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail="">
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-title" href="/"><div class="brand-name">HCC's Blog</div><div class="brand-tagline cap">技术笔记</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail="">
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active" href="/" title="文章" aria-current="page">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"></path><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"></path></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">文章</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/about/" title="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20" opacity=".5"></path><path d="M12 6a3 3 0 1 0 0 6a3 3 0 0 0 0-6m0 7.5c-3.04 0-5.5 1.57-5.5 3.5c0 .65.28 1.26.77 1.77A7.96 7.96 0 0 0 12 20.5a7.96 7.96 0 0 0 4.73-1.73c.49-.51.77-1.12.77-1.77c0-1.93-2.46-3.5-5.5-3.5"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail="">
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/settings/" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"></path><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"></path></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region="" class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E5%AD%A6%E4%B9%A0%E6%97%A5%E5%BF%97/">学习日志</a>
+</div><div class="right"><span class="cap reading">9334 字 · 预计阅读 32 分钟</span></div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-11T13:11:39.000Z">2026-12-11</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-11T16:09:19.000Z">2026-12-12</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>C/C++ 中的并发编程</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><h2 id="学习目标"><a href="#学习目标" class="headerlink" title="学习目标" data-stellar-navigation=""></a>学习目标</h2><p>从 C++ 多线程编程的基础知识出发，逐步深入线程同步、线程间通信、Linux 调度机制以及实时控制系统的设计与性能分析。学习目标不仅是掌握 <code>std::thread</code>、<code>mutex</code>、<code>atomic</code> 等 API 的使用方法，更重要的是理解这些机制背后的原理，以及如何在嵌入式软件和机器人控制系统中正确使用它们。</p>
+<h2 id="一、进程与线程"><a href="#一、进程与线程" class="headerlink" title="一、进程与线程" data-stellar-navigation=""></a>一、进程与线程</h2><h3 id="1-1-程序与进程"><a href="#1-1-程序与进程" class="headerlink" title="1.1 程序与进程" data-stellar-navigation=""></a>1.1 程序与进程</h3><p>程序是存储在磁盘上的静态文件，包含机器指令、数据等信息。进程是程序的一次运行实例，当程序被执行时，操作系统需要建立虚拟地址空间、加载程序、初始化相关资源并将其纳入调度管理。例如执行 <code>./hal</code> 时，Linux 会为该程序建立相应的进程运行环境。</p>
+<h3 id="1-2-进程地址空间与资源隔离"><a href="#1-2-进程地址空间与资源隔离" class="headerlink" title="1.2 进程地址空间与资源隔离" data-stellar-navigation=""></a>1.2 进程地址空间与资源隔离</h3><p>每个普通进程都拥有相对独立的虚拟地址空间。其中包含了栈、内存映射区、堆、BSS 段、数据段、代码段。假设进程 A 中存在一个变量虚拟地址为 <code>0x100000</code>，进程 B 中也可能存在一个虚拟地址为 <code>0x100000</code> 的变量，但两者通常映射到不同的物理内存。因此，进程 A 修改自己的变量，不会直接影响进程 B 的变量。</p>
+<h3 id="1-3-线程"><a href="#1-3-线程" class="headerlink" title="1.3 线程" data-stellar-navigation=""></a>1.3 线程</h3><p>线程是进程内部的一条执行流，也是 Linux 中 CPU 调度的基本对象，一个进程可以包含多个线程，这些线程共同使用进程中的大部分资源，但具有独立的执行上下文。同一进程中的线程共享：</p>
+<ul>
+<li>代码段、数据段、BSS 段和堆</li>
+<li>虚拟地址空间</li>
+<li>文件描述符表</li>
+<li>信号处理函数的配置</li>
+</ul>
+<p>每个线程独立拥有线程栈、寄存器上下文、程序计数器、线程 ID、线程局部存储（TLS）以及信号屏蔽字等。</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>进程</th>
+<th>线程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>虚拟地址空间</td>
+<td>通常独立</td>
+<td>同进程内共享</td>
+</tr>
+<tr>
+<td>堆内存</td>
+<td>通常独立</td>
+<td>共享</td>
+</tr>
+<tr>
+<td>栈内存</td>
+<td>各线程分别拥有</td>
+<td>每个线程独立使用</td>
+</tr>
+<tr>
+<td>创建开销</td>
+<td>通常较大</td>
+<td>通常较小</td>
+</tr>
+<tr>
+<td>切换开销</td>
+<td>通常较大</td>
+<td>通常较小</td>
+</tr>
+<tr>
+<td>数据通信</td>
+<td>需要 IPC 等机制</td>
+<td>可以直接访问共享变量</td>
+</tr>
+<tr>
+<td>同步方式</td>
+<td>进程间同步机制</td>
+<td>互斥锁、条件变量等</td>
+</tr>
+<tr>
+<td>故障隔离</td>
+<td>相对较好</td>
+<td>相对较差</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="1-4-并发与并行"><a href="#1-4-并发与并行" class="headerlink" title="1.4 并发与并行" data-stellar-navigation=""></a>1.4 并发与并行</h3><p>并发指多个任务在<strong>同一时间段内交替或同时推进</strong>，并行则指<strong>多个任务在同一时刻真正同时执行</strong>（多核 CPU）。需要注意的是，即使只有一个 CPU 核心，多线程程序仍然可能出现数据竞争，因为线程可能在任意时刻被调度器切换。</p>
+<h3 id="1-5-线程创建"><a href="#1-5-线程创建" class="headerlink" title="1.5 线程创建" data-stellar-navigation=""></a>1.5 线程创建</h3><p>C++ 11 中提供了 <code>std::thread</code>，如下所示：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;thread&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">worker</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    std::cout &lt;&lt; <span class="string">"Worker thread\n"</span>;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::thread <span class="title">t</span><span class="params">(worker)</span></span>;</span><br><span class="line"></span><br><span class="line">    t.<span class="built_in">join</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>其中：</p>
+<ul>
+<li>std::thread t(worker)：创建了一个名为 <code>t</code> 的线程对象并执行 <code>worker()</code>。</li>
+<li>t.join()：阻塞当前线程，等待目标线程执行结束。</li>
+<li>t.detach()：解除 std::thread 对线程的关联，使线程独立运行。</li>
+</ul>
+<p>需要区分的是，<code>std::thread</code>对象是用于管理线程的 C++ 对象，而不是线程本身。新线程与主线程的执行顺序由操作系统调度决定，因此两条输出的先后顺序并不固定。</p>
+<p>可以使用以下示例代码向线程传递参数，如果需要传递引用，则可以使用<code>std::ref()</code>。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">worker</span><span class="params">(<span class="type">int</span> id)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    std::cout &lt;&lt; <span class="string">"Thread ID: "</span> &lt;&lt; id &lt;&lt; <span class="string">'\n'</span>;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function">std::thread <span class="title">t</span><span class="params">(worker, <span class="number">1</span>)</span></span>;</span><br><span class="line">t.<span class="built_in">join</span>();</span><br></pre></td></tr></tbody></table></figure>
+<p>使用引用传递时，需要确保被引用对象在线程使用期间仍然有效，同时正确处理并发访问问题。</p>
+<h3 id="1-6-线程的退出与回收"><a href="#1-6-线程的退出与回收" class="headerlink" title="1.6 线程的退出与回收" data-stellar-navigation=""></a>1.6 线程的退出与回收</h3><p>线程的退出通常意味着线程入口函数执行结束，或者线程响应退出请求后主动返回。但是，线程执行结束不代表对应的 std::thread 对象已经完成生命周期管理。</p>
+<p><code>.join()</code>会阻塞调用它的线程，直到目标线程执行结束。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/join函数.png" alt="join 函数" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="902" height="603" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[203.316,9.8563,16.4368,1]}" data-stellar-image-source="/img/embedding/C++/join函数.png"></p>
+<p><code>.detach()</code>会解除<code>std::thread</code>对象与执行线程之间的关联，此后线程可以独立运行，无法再通过原对象调用<code>join()</code>。在嵌入式软件中，通常不建议随意使用<code>detach()</code>，因为它容易造成：</p>
+<ul>
+<li>主对象已经析构，后台线程仍然访问该对象。</li>
+<li>无法明确等待线程结束。</li>
+<li>系统关闭时资源释放顺序混乱。</li>
+<li>无法保证硬件设备在后台线程退出前仍然有效。</li>
+</ul>
+<p><code>joinable()</code> 判断该对象是否仍然关联一个线程，而不是判断线程是否正在运行，即使线程函数已经执行结束，只要尚未调用<code>join()</code>和<code>detach()</code>，它仍然可能是<code>joinable()</code>的。如果一个仍然<code>joinable</code>的<code>std::thread</code>对象被析构，程序会调用<code>std::terminate()</code>。</p>
+<p>一般在实际工程中，我们会使用原子变量作为退出标志：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;atomic&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;thread&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;chrono&gt;</span></span></span><br><span class="line"></span><br><span class="line">std::atomic&lt;<span class="type">bool</span>&gt; running{<span class="literal">true</span>};</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">controlLoop</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">while</span> (running.<span class="built_in">load</span>())</span><br><span class="line">    {</span><br><span class="line">        <span class="comment">// 执行控制任务</span></span><br><span class="line"></span><br><span class="line">        std::this_thread::<span class="built_in">sleep_for</span>(</span><br><span class="line">            std::chrono::<span class="built_in">milliseconds</span>(<span class="number">2</span>)</span><br><span class="line">        );</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::thread <span class="title">t</span><span class="params">(controlLoop)</span></span>;</span><br><span class="line"></span><br><span class="line">    std::this_thread::<span class="built_in">sleep_for</span>(</span><br><span class="line">        std::chrono::<span class="built_in">seconds</span>(<span class="number">1</span>)</span><br><span class="line">    );</span><br><span class="line"></span><br><span class="line">    running.<span class="built_in">store</span>(<span class="literal">false</span>);</span><br><span class="line"></span><br><span class="line">    t.<span class="built_in">join</span>();</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>退出流程如下：创建工作流程 -&gt; 循环执行控制任务 -&gt; 主线程设置 running = false -&gt; 工作线程检测到退出请求 -&gt; 退出循环并返回 -&gt; join() 返回，释放资源。</p>
+<h2 id="二、共享数据和线程同步"><a href="#二、共享数据和线程同步" class="headerlink" title="二、共享数据和线程同步" data-stellar-navigation=""></a>二、共享数据和线程同步</h2><h3 id="2-1-数据竞争"><a href="#2-1-数据竞争" class="headerlink" title="2.1 数据竞争" data-stellar-navigation=""></a>2.1 数据竞争</h3><p>由于一个进程中的多个线程共享内存，因此它们可以同时访问同一个变量，如下所示代码：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;thread&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> counter = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">worker</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">100000</span>; ++i)</span><br><span class="line">    {</span><br><span class="line">        counter++;</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::thread <span class="title">t1</span><span class="params">(worker)</span></span>;</span><br><span class="line">    <span class="function">std::thread <span class="title">t2</span><span class="params">(worker)</span></span>;</span><br><span class="line"></span><br><span class="line">    t1.<span class="built_in">join</span>();</span><br><span class="line">    t2.<span class="built_in">join</span>();</span><br><span class="line"></span><br><span class="line">    std::cout &lt;&lt; counter &lt;&lt; <span class="string">'\n'</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>从逻辑上看，两个线程分别累加 100000 次，结果似乎应该是 200000。但这段代码存在数据竞争，属于 C++ 的未定义行为，不能保证得到任何特定结果。</p>
+<p>原因在于：在 C++ 内存模型中，如果两个线程访问同一内存位置，至少有一个访问是写操作，至少有一个是非原子操作，且两者不存在必要的 happens-before 关系，就可能构成数据竞争。</p>
+<p>临界区是访问共享资源、需要进行并发保护的代码区域，例如</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> counter = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">worker</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="comment">// 临界区开始</span></span><br><span class="line"></span><br><span class="line">    counter++;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 临界区结束</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>为了避免多个线程同时修改 counter，需要确保同一时刻只有一个线程进入受保护的临界区。这种机制称为互斥（Mutual Exclusion）。</p>
+<h3 id="2-2-std-mutex"><a href="#2-2-std-mutex" class="headerlink" title="2.2 std::mutex" data-stellar-navigation=""></a>2.2 std::mutex</h3><p><code>std::mutex</code>是 C++ 标准库提供的互斥锁：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;mutex&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> counter = <span class="number">0</span>;</span><br><span class="line">std::mutex mtx;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">worker</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    mtx.<span class="built_in">lock</span>();</span><br><span class="line"></span><br><span class="line">    counter++;</span><br><span class="line"></span><br><span class="line">    mtx.<span class="built_in">unlock</span>();</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>当线程 A 成功执行 <code>mtx.lock()</code> 后，线程 B 再调用同一个互斥锁的 <code>lock()</code>，通常需要等待线程 A 解锁。<code>mutex</code> 保护的不是某个变量本身，而是一套访问规则。只有所有需要保护的读写操作都使用同一个互斥锁，才能保证这套规则有效。</p>
+<h3 id="2-3-std-lock-guard"><a href="#2-3-std-lock-guard" class="headerlink" title="2.3 std::lock_guard" data-stellar-navigation=""></a>2.3 std::lock_guard</h3><p>直接调用 <code>lcok()</code> 和 <code>unlock()</code> 存在一个问题：如果函数提前返回，<code>unlock</code> 可能不会执行，其他线程需要一直等待这个锁。因此，C++ 通常使用 RAII 管理互斥锁。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">worker</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line"></span><br><span class="line">    counter++;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>在这段代码中创建了一个名为 <code>lock</code> 的局部对象，其构造函数对 <code>mtx</code> 加锁。当函数结束、提前返回或者发生正常的异常栈展开时，该对象自动析构，其析构函数负责解锁，其简化类如下：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">SimpleLockGuard</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="keyword">explicit</span> <span class="title">SimpleLockGuard</span><span class="params">(std::mutex&amp; mtx)</span></span></span><br><span class="line"><span class="function">        : mtx_(mtx)</span></span><br><span class="line"><span class="function">    {</span></span><br><span class="line">        mtx_.<span class="built_in">lock</span>();</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    ~<span class="built_in">SimpleLockGuard</span>()</span><br><span class="line">    {</span><br><span class="line">        mtx_.<span class="built_in">unlock</span>();</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="built_in">SimpleLockGuard</span>(<span class="type">const</span> SimpleLockGuard&amp;) = <span class="keyword">delete</span>;</span><br><span class="line"></span><br><span class="line">    SimpleLockGuard&amp; <span class="keyword">operator</span>=(</span><br><span class="line">        <span class="type">const</span> SimpleLockGuard&amp;</span><br><span class="line">    ) = <span class="keyword">delete</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">    std::mutex&amp; mtx_;</span><br><span class="line">};</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="2-4-std-unique-lock"><a href="#2-4-std-unique-lock" class="headerlink" title="2.4 std::unique_lock" data-stellar-navigation=""></a>2.4 std::unique_lock</h3><p><code>std::unique_lock</code> 同样使用 RAII 管理锁，但它比 <code>lock_guard</code> 更灵活。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">std::unique_lock&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line"></span><br><span class="line">counter++;</span><br><span class="line"></span><br><span class="line">lock.<span class="built_in">unlock</span>();</span><br><span class="line"></span><br><span class="line"><span class="comment">// 执行不需要锁保护的任务</span></span><br><span class="line"></span><br><span class="line">lock.<span class="built_in">lock</span>();</span><br><span class="line"></span><br><span class="line">counter++;</span><br></pre></td></tr></tbody></table></figure>
+<p>它还支持延迟加锁：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">std::unique_lock&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    mtx,</span></span></span><br><span class="line"><span class="params"><span class="function">    std::defer_lock</span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 此时还没有加锁</span></span><br><span class="line"></span><br><span class="line">lock.<span class="built_in">lock</span>();</span><br></pre></td></tr></tbody></table></figure>
+<p>也支持尝试加锁：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">std::unique_lock&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    mtx,</span></span></span><br><span class="line"><span class="params"><span class="function">    std::try_to_lock</span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (lock.<span class="built_in">owns_lock</span>())</span><br><span class="line">{</span><br><span class="line">    <span class="comment">// 成功获取锁</span></span><br><span class="line">}</span><br><span class="line"><span class="keyword">else</span></span><br><span class="line">{</span><br><span class="line">    <span class="comment">// 未获取锁，执行其他逻辑</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p><code>lock_guard</code> 一旦创建了 <code>lock</code> 对象，就不能通过它主动释放锁，只能等待对象析构解锁，而 <code>unique_lock</code> 可以在不销毁对象的情况下释放锁。<code>unique_lock</code> 类简化后的代码如下：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Mutex&gt;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">UniqueLock</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">    Mutex* mtx_;   <span class="comment">// 指向互斥锁</span></span><br><span class="line">    <span class="type">bool</span> owns_;    <span class="comment">// 当前是否持有锁</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="comment">// 构造函数</span></span><br><span class="line">    <span class="function"><span class="keyword">explicit</span> <span class="title">UniqueLock</span><span class="params">(Mutex&amp; mtx)</span></span></span><br><span class="line"><span class="function">        : mtx_(&amp;mtx), owns_(false)</span></span><br><span class="line"><span class="function">    {</span></span><br><span class="line">        mtx_-&gt;<span class="built_in">lock</span>();</span><br><span class="line">        owns_ = <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 加锁</span></span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">lock</span><span class="params">()</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        mtx_-&gt;<span class="built_in">lock</span>();</span><br><span class="line">        owns_ = <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 解锁</span></span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">unlock</span><span class="params">()</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        mtx_-&gt;<span class="built_in">unlock</span>();</span><br><span class="line">        owns_ = <span class="literal">false</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 查询是否持有锁</span></span><br><span class="line">    <span class="function"><span class="type">bool</span> <span class="title">owns_lock</span><span class="params">()</span> <span class="type">const</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        <span class="keyword">return</span> owns_;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 析构函数</span></span><br><span class="line">    ~<span class="built_in">UniqueLock</span>()</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">if</span> (owns_)</span><br><span class="line">        {</span><br><span class="line">            mtx_-&gt;<span class="built_in">unlock</span>();</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="built_in">UniqueLock</span>(<span class="type">const</span> UniqueLock&amp;) = <span class="keyword">delete</span>;</span><br><span class="line">    UniqueLock&amp; <span class="keyword">operator</span>=(<span class="type">const</span> UniqueLock&amp;) = <span class="keyword">delete</span>;</span><br><span class="line">};</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="2-5-std-scoped-lock"><a href="#2-5-std-scoped-lock" class="headerlink" title="2.5 std::scoped_lock" data-stellar-navigation=""></a>2.5 std::scoped_lock</h3><p>C++17 引入了 <code>std:scoped_lock</code>，它可以同时管理多个互斥锁：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">std::mutex motor_mtx;</span><br><span class="line">std::mutex sensor_mtx;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">update</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::scoped_lock <span class="title">lock</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">        motor_mtx,</span></span></span><br><span class="line"><span class="params"><span class="function">        sensor_mtx</span></span></span><br><span class="line"><span class="params"><span class="function">    )</span></span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 同时访问电机和传感器数据</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p><code>std::scpoed_lock</code> 通过一套多锁获取算法，避免线程因为获取锁的顺序不同而产生死锁，它仍然使用 RAII：构造时获取锁，析构时释放锁。与 <code>lock_guard</code> 不同的是，当传入多把互斥锁时，<code>scoped_lock</code> 会使用 <code>std::lock()</code> 来获取这些锁。</p>
+<p>在 <code>std::scpoed_lock</code> 内部并不是简单的执行对两把锁的依次获取，而是通过组合使用获取、尝试获取、解锁三个接口来实现对两把锁的获取，一种典型的算法是 Try-and-Back-off（尝试与回退），即尝试获取所有锁，如果中途失败，就释放之前已经获取的锁，调整获取顺序后重新尝试。</p>
+<h2 id="三、线程协作与死锁"><a href="#三、线程协作与死锁" class="headerlink" title="三、线程协作与死锁" data-stellar-navigation=""></a>三、线程协作与死锁</h2><h3 id="3-1-lambda-表达式"><a href="#3-1-lambda-表达式" class="headerlink" title="3.1 lambda 表达式" data-stellar-navigation=""></a>3.1 lambda 表达式</h3><p>C++ 11 引入了 Lambda 表达式(匿名函数)，允许我们在代码中直接定义一个没有名字的函数而不需要提前单独声明。例如普通函数：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">bool</span> <span class="title">isReady</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">return</span> ready;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="comment">//Lambda</span></span><br><span class="line">[] {</span><br><span class="line">    <span class="keyword">return</span> ready;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> isReady = [] {</span><br><span class="line">    <span class="keyword">return</span> ready;</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line"><span class="type">bool</span> result = <span class="built_in">isReady</span>();</span><br></pre></td></tr></tbody></table></figure>
+<p>这样就可以像调用普通函数一样调用 Lambda 表达式。</p>
+<p>Lambda 表达式的语法如下图所示：</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/lambda.png" alt="lambda" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="860" height="292" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[268.3955,3.7528,5.967,1]}" data-stellar-image-source="/img/embedding/C++/lambda.png"></p>
+<p>完整写法如下：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">[]() -&gt; <span class="type">bool</span></span><br><span class="line">{</span><br><span class="line">    <span class="keyword">return</span> ready;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="comment">// 其中参数列表为空，返回值类型又可以由编译器自动推导，因此可以简化为：</span></span><br><span class="line"></span><br><span class="line">[] {</span><br><span class="line">    <span class="keyword">return</span> ready;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>捕获列表决定了 Lambda 表达式如何使用外部作用与中的局部变量：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>捕获方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[]</code></td>
+<td>不捕获外部局部变量</td>
+</tr>
+<tr>
+<td><code>[x]</code></td>
+<td>按值捕获 x</td>
+</tr>
+<tr>
+<td><code>[&amp;x]</code></td>
+<td>按引用捕获 x</td>
+</tr>
+<tr>
+<td><code>[=]</code></td>
+<td>按值捕获所需的外部局部变量</td>
+</tr>
+<tr>
+<td><code>[&amp;]</code></td>
+<td>按引用捕获所需的外部局部变量</td>
+</tr>
+<tr>
+<td><code>[x, &amp;y]</code></td>
+<td>按值捕获 x，按引用捕获 y</td>
+</tr>
+<tr>
+<td><code>[this]</code></td>
+<td>捕获当前对象的 <code>this</code> 指针</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>例如：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> x = <span class="number">10</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> func = [&amp;x]() {</span><br><span class="line">    x++;</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line"><span class="built_in">func</span>();</span><br><span class="line"></span><br><span class="line">std::cout &lt;&lt; x;  <span class="comment">// 11</span></span><br></pre></td></tr></tbody></table></figure>
+<p>由于采用引用捕获，所以能够修改外部的 x。</p>
+<p>截图中的 ready 如果是全局变量，就不需要捕获。如果它是普通局部变量，则需要使用 [&amp;ready] 等方式；如果是当前类的非静态成员变量，则可以使用 [this]。</p>
+<h3 id="3-2-条件变量"><a href="#3-2-条件变量" class="headerlink" title="3.2 条件变量" data-stellar-navigation=""></a>3.2 条件变量</h3><p>假设有两个线程：MotorIO 和 ProcessThread，一个负责读取电机反馈，一个负责处理电机反馈，ProcessThread 只有在 MotorIO 产生新数据后才需要工作。如果使用普通循环：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">while</span> (running)</span><br><span class="line">{</span><br><span class="line">    <span class="keyword">if</span> (<span class="built_in">hasNewData</span>())</span><br><span class="line">    {</span><br><span class="line">        <span class="built_in">processData</span>();</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>那么线程会不断检查是否存在新数据，这种方式称为忙等待。即使没有任何新数据，线程也会不断占用 CPU，但是引入休眠后又增加了额外的延迟响应，我们想让他没有数据时让线程休眠，产生数据时主动唤醒线程。因此我们引入了条件变量：<strong>std::condition_variable</strong>。</p>
+<p>状态变量通常与 <code>mutex</code>、<code>unique_lock</code> 和共享状态配合使用：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;mutex&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;thread&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;condition_variable&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"></span><br><span class="line">std::mutex mtx;</span><br><span class="line">std::condition_variable cv;</span><br><span class="line"></span><br><span class="line"><span class="type">bool</span> ready = <span class="literal">false</span>;</span><br><span class="line"><span class="type">int</span> data = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">producer</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    {</span><br><span class="line">        <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line"></span><br><span class="line">        data = <span class="number">100</span>;</span><br><span class="line">        ready = <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    cv.notify_one();</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">consumer</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::unique_lock&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line"></span><br><span class="line">    cv.<span class="built_in">wait</span>(lock, [] {</span><br><span class="line">        <span class="keyword">return</span> ready;</span><br><span class="line">    });</span><br><span class="line"></span><br><span class="line">    std::cout &lt;&lt; data &lt;&lt; <span class="string">'\n'</span>;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::thread <span class="title">t1</span><span class="params">(consumer)</span></span>;</span><br><span class="line">    <span class="function">std::thread <span class="title">t2</span><span class="params">(producer)</span></span>;</span><br><span class="line"></span><br><span class="line">    t1.<span class="built_in">join</span>();</span><br><span class="line">    t2.<span class="built_in">join</span>();</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>在 <code>consumer</code> 中，<code>cv.wait()</code> 会查询 <code>ready</code> 的状态，如果为 <code>false</code>，则会释放互斥锁并进入等待状态，当线程被唤醒时，他才会重新获取互斥锁，然后再次判断，只有条件满足时才会退出等待。</p>
+<p>在 <code>producer</code> 中，<code>cv.notify_one()</code> 可以唤醒一个正在等待该条件变量的线程，<code>cv.notify_all()</code> 则是唤醒所有正在等待该条件变量的线程，但线程唤醒不代表一定可以立即运行，它仍然需要等待 CPU 调度并重新竞争互斥锁。</p>
+<h3 id="3-3-std-atomic-原子变量"><a href="#3-3-std-atomic-原子变量" class="headerlink" title="3.3 std::atomic 原子变量" data-stellar-navigation=""></a>3.3 std::atomic 原子变量</h3><p>原子操作是指从并发访问的角度看，不会被其他线程观察到中间执行状态的操作，例如之前存在数据竞争的计数器可以改写为：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;atomic&gt;</span></span></span><br><span class="line"></span><br><span class="line">std::atomic&lt;<span class="type">int</span>&gt; counter{<span class="number">0</span>};</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">worker</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">100000</span>; ++i)</span><br><span class="line">    {</span><br><span class="line">        counter++;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>对这里的原子整数，<code>counter++</code> 是原子的读 - 修改 - 写操作。两个线程各执行 100000 次累加，在线程正常退出并完成 join() 后，结果为 200000。一些原子变量的常用操作如下：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">std::atomic&lt;<span class="type">int</span>&gt; value{<span class="number">0</span>};</span><br><span class="line"></span><br><span class="line"><span class="comment">// 原子读取</span></span><br><span class="line"><span class="type">int</span> x = value.<span class="built_in">load</span>();</span><br><span class="line"></span><br><span class="line"><span class="comment">// 原子写入</span></span><br><span class="line">value.<span class="built_in">store</span>(<span class="number">10</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 原子交换，返回旧值</span></span><br><span class="line"><span class="type">int</span> old = value.<span class="built_in">exchange</span>(<span class="number">20</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 原子加法，返回旧值</span></span><br><span class="line">value.<span class="built_in">fetch_add</span>(<span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 原子减法，返回旧值</span></span><br><span class="line">value.<span class="built_in">fetch_sub</span>(<span class="number">1</span>);</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="3-4-死锁"><a href="#3-4-死锁" class="headerlink" title="3.4 死锁" data-stellar-navigation=""></a>3.4 死锁</h3><p>死锁是指多个执行主体互相等待对方持有的资源导致他们无法继续进行，例如：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">std::mutex mutexA;</span><br><span class="line">std::mutex mutexB;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">threadA</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lockA</span><span class="params">(mutexA)</span></span>;</span><br><span class="line">    <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lockB</span><span class="params">(mutexB)</span></span>;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">threadB</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lockB</span><span class="params">(mutexB)</span></span>;</span><br><span class="line">    <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lockA</span><span class="params">(mutexA)</span></span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>假设线程 A 先获得 <code>mutexA</code>，线程 B 先获得 <code>mutexB</code>。随后，线程 A 等待 <code>mutexB</code>，线程 B 等待 <code>mutexA</code>。</p>
+<p>死锁产生的四个必要条件：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>互斥条件</td>
+<td>一个资源同一时刻只能被一个主体独占</td>
+</tr>
+<tr>
+<td>请求并保持条件</td>
+<td>持有资源的同时继续请求其他资源</td>
+</tr>
+<tr>
+<td>不可剥夺条件</td>
+<td>已获得的资源不能被其他主体直接强制收回</td>
+</tr>
+<tr>
+<td>循环等待条件</td>
+<td>多个主体形成环形资源等待关系</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>破坏其中任意一个必要条件，就可以避免对应类型的资源死锁。接下来介绍几个避免死锁的方法：</p>
+<p>方法一，统一加锁顺序，即规定整个程序必须先获取 <code>mutexA</code>，再获取 <code>mutexB</code>。</p>
+<p>方法二，使用上面提到的 <code>scoped_lock</code>，可以一次性获取多个锁。</p>
+<p>方法三，减少嵌套锁和持锁时间，例如不要在持有状态锁时执行耗时的通信设备。</p>
+<h2 id="四、线程间通讯"><a href="#四、线程间通讯" class="headerlink" title="四、线程间通讯" data-stellar-navigation=""></a>四、线程间通讯</h2><h3 id="4-1-共享缓冲区"><a href="#4-1-共享缓冲区" class="headerlink" title="4.1 共享缓冲区" data-stellar-navigation=""></a>4.1 共享缓冲区</h3><p>在生产者-消费者模型中，生产者负责生成数据，消费者负责处理数据，两者之间通常使用缓冲区进行解耦：</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/缓冲区.png" alt="缓冲区" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="925" height="371" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[193.2286,8.3459,16.272,1]}" data-stellar-image-source="/img/embedding/C++/缓冲区.png"></p>
+<p>常见应用场景包括电机反馈处理、网络报文接收、音频采集、日志记录和图像处理。生产者与消费者的运行频率不必相同，缓冲区用于吸收短时间内的生产速率和消费速率差异。但是，如果生产者长期快于消费者，无论缓冲区多大，最终都可能被填满。</p>
+<h3 id="4-2-有界队列"><a href="#4-2-有界队列" class="headerlink" title="4.2 有界队列" data-stellar-navigation=""></a>4.2 有界队列</h3><p>有界队列是具有固定最大容量的队列。相比无限增长的队列，有界队列更适合嵌入式系统，因为它可以限制内存占用和积压的数据量。下面实现一个支持阻塞读写和安全关闭的有界队列：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;queue&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;mutex&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;condition_variable&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdexcept&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;utility&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">BoundedQueue</span></span><br><span class="line">{</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="keyword">explicit</span> <span class="title">BoundedQueue</span><span class="params">(<span class="type">size_t</span> capacity)</span></span></span><br><span class="line"><span class="function">        : capacity_(capacity)</span></span><br><span class="line"><span class="function">    {</span></span><br><span class="line">        <span class="keyword">if</span> (capacity == <span class="number">0</span>)</span><br><span class="line">        {</span><br><span class="line">            <span class="keyword">throw</span> std::<span class="built_in">invalid_argument</span>(</span><br><span class="line">                <span class="string">"capacity must be greater than 0"</span></span><br><span class="line">            );</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">bool</span> <span class="title">push</span><span class="params">(T data)</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        <span class="function">std::unique_lock&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx_)</span></span>;</span><br><span class="line"></span><br><span class="line">        not_full_.<span class="built_in">wait</span>(lock, [<span class="keyword">this</span>] {</span><br><span class="line">            <span class="keyword">return</span> closed_ ||</span><br><span class="line">                   queue_.<span class="built_in">size</span>() &lt; capacity_;</span><br><span class="line">        });</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (closed_)</span><br><span class="line">        {</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        queue_.<span class="built_in">push</span>(std::<span class="built_in">move</span>(data));</span><br><span class="line"></span><br><span class="line">        lock.<span class="built_in">unlock</span>();</span><br><span class="line">        not_empty_.notify_one();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">bool</span> <span class="title">pop</span><span class="params">(T&amp; data)</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        <span class="function">std::unique_lock&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx_)</span></span>;</span><br><span class="line"></span><br><span class="line">        not_empty_.<span class="built_in">wait</span>(lock, [<span class="keyword">this</span>] {</span><br><span class="line">            <span class="keyword">return</span> closed_ || !queue_.<span class="built_in">empty</span>(); <span class="comment">// 查询队列状态</span></span><br><span class="line">        });</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (queue_.<span class="built_in">empty</span>())</span><br><span class="line">        {</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">false</span>; <span class="comment">// 若队列为空则无数据</span></span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        data = std::<span class="built_in">move</span>(queue_.<span class="built_in">front</span>());</span><br><span class="line">        queue_.<span class="built_in">pop</span>();</span><br><span class="line"></span><br><span class="line">        lock.<span class="built_in">unlock</span>();</span><br><span class="line">        not_full_.notify_one();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// 用于通知所有正在等待的线程退出。生产者停止写入，消费者仍然可以处理已经存在的剩余数据。</span></span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">close</span><span class="params">()</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        {</span><br><span class="line">            <span class="function">std::lock_guard&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx_)</span></span>;</span><br><span class="line">            closed_ = <span class="literal">true</span>;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        not_empty_.notify_all();</span><br><span class="line">        not_full_.notify_all();</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">    <span class="type">size_t</span> capacity_;</span><br><span class="line">    std::queue&lt;T&gt; queue_;</span><br><span class="line"></span><br><span class="line">    std::mutex mtx_;</span><br><span class="line"></span><br><span class="line">    std::condition_variable not_empty_; <span class="comment">// 当队列为空时，消费者在这里等待，直到生产者放入数据</span></span><br><span class="line">    std::condition_variable not_full_; <span class="comment">// 当队列已满时，生产者在这里等待，直到消费者取走数据</span></span><br><span class="line"></span><br><span class="line">    <span class="type">bool</span> closed_ = <span class="literal">false</span>;</span><br><span class="line">};</span><br></pre></td></tr></tbody></table></figure>
+<p>当有界队列满时有以下几种操作：</p>
+<p>1、阻塞生产者：在队列满时，生产者必须等待消费者消费一个数据才可写入队列，此过程中需要一直等待。</p>
+<p>2、丢弃最旧数据：在队列满时，会自动丢弃队列最前最旧的数据，将最新数据写入队列末尾。</p>
+<p>3、丢弃最新数据：在队列满时，会自动丢弃生产者产生的最新数据，继续实行生产行为。</p>
+<p>4、覆盖式最新值：一般使用容量为 1 的队列，产生新数据时直接覆盖旧数据。</p>
+<h3 id="4-3-环形缓冲区"><a href="#4-3-环形缓冲区" class="headerlink" title="4.3 环形缓冲区" data-stellar-navigation=""></a>4.3 环形缓冲区</h3><p>普通队列是一种逻辑数据结构，环形缓冲区则是一种常见的固定容量缓冲区实现方式，它将一段连续内存逻辑上首尾相连，通过读写索引实现循环使用。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/环形缓冲区.png" alt="环形缓冲区" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="925" height="802" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[183.176,3.6939,15.4976,1]}" data-stellar-image-source="/img/embedding/C++/环形缓冲区.png"></p>
+<p>基本原理就是当索引到达数组末尾时，通过取模运算重新回到数组起点，它的主要优势是预分配内存、固定容量、重复使用存储空间，以及不需要移动已有数据。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">tail = (tail + <span class="number">1</span>) % capacity;</span><br><span class="line">head = (head + <span class="number">1</span>) % capacity;</span><br></pre></td></tr></tbody></table></figure>
+<p>以下是环形缓冲区的简易实现。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;array&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;cstddef&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, std::<span class="type">size_t</span> N&gt;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">RingBuffer</span></span><br><span class="line">{</span><br><span class="line">    <span class="keyword">static_assert</span>(N &gt; <span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">bool</span> <span class="title">push</span><span class="params">(<span class="type">const</span> T&amp; data)</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        <span class="keyword">if</span> (size_ == N)</span><br><span class="line">        {</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        buffer_[tail_] = data;</span><br><span class="line"></span><br><span class="line">        tail_ = (tail_ + <span class="number">1</span>) % N;</span><br><span class="line">        ++size_;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">bool</span> <span class="title">pop</span><span class="params">(T&amp; data)</span></span></span><br><span class="line"><span class="function">    </span>{</span><br><span class="line">        <span class="keyword">if</span> (size_ == <span class="number">0</span>)</span><br><span class="line">        {</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        data = buffer_[head_];</span><br><span class="line"></span><br><span class="line">        head_ = (head_ + <span class="number">1</span>) % N;</span><br><span class="line">        --size_;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line">    std::array&lt;T, N&gt; buffer_{};</span><br><span class="line"></span><br><span class="line">    std::<span class="type">size_t</span> head_ = <span class="number">0</span>;</span><br><span class="line">    std::<span class="type">size_t</span> tail_ = <span class="number">0</span>;</span><br><span class="line">    std::<span class="type">size_t</span> size_ = <span class="number">0</span>;</span><br><span class="line">};</span><br></pre></td></tr></tbody></table></figure>
+<p>它的优势主要是与分配内存、固定容量、重复使用存储空间，以及不需要移动已有数据。并发队列通常还需要根据生产者和消费者的数量进行分类：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>全称</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPSC</td>
+<td>Single Producer Single Consumer</td>
+<td>单生产者、单消费者</td>
+</tr>
+<tr>
+<td>MPSC</td>
+<td>Multiple Producer Single Consumer</td>
+<td>多生产者、单消费者</td>
+</tr>
+<tr>
+<td>SPMC</td>
+<td>Single Producer Multiple Consumer</td>
+<td>单生产者、多消费者</td>
+</tr>
+<tr>
+<td>MPMC</td>
+<td>Multiple Producer Multiple Consumer</td>
+<td>多生产者、多消费者</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="五、Linux-线程调度和实时控制"><a href="#五、Linux-线程调度和实时控制" class="headerlink" title="五、Linux 线程调度和实时控制" data-stellar-navigation=""></a>五、Linux 线程调度和实时控制</h2><p>前面讨论的仅仅只是如何保证多个线程正确运行，但对于控制系统而言，仅仅保证正确运行是不够的，还需要保证任务能够在规定时间内完成。</p>
+<h3 id="5-1-Linux-线程状态"><a href="#5-1-Linux-线程状态" class="headerlink" title="5.1 Linux 线程状态" data-stellar-navigation=""></a>5.1 Linux 线程状态</h3><p>从调度角度看，可以将线程的状态简化为如下模型：</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/线程状态.png" alt="线程状态" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="903" height="635" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[173.6418,1.723,16.4814,1]}" data-stellar-image-source="/img/embedding/C++/线程状态.png"></p>
+<p>当线程处于就绪状态时，表示它已经具备运行条件，但当前不一定获得了 CPU。线程处于阻塞状态，表示它正在等待某个时间，例如设备 IO、互斥锁、条件变量或定时器。调度器负责决定哪个可运行线程获得 CPU，以及何时切换到另一个线程。</p>
+<h3 id="5-2-线程上下文切换"><a href="#5-2-线程上下文切换" class="headerlink" title="5.2 线程上下文切换" data-stellar-navigation=""></a>5.2 线程上下文切换</h3><p>当 CPU 从线程 A 切换到 线程 B 时，操作系统需要保存线程 A 的运行上下文，然后恢复线程 B 的上下文，主要涉及寄存器、程序计数器、栈指针和调度状态等信息。上下文切换除了内核本身的执行开销，还可能产生 CPU 缓存、TLB、分支预测等方面的间接开销。</p>
+<p>因此，线程数量并不是越多越好。例如，对于一个机器人底层控制程序，如果每一个电机都创建一个独立线程，就可能产生大量调度和同步开销。</p>
+<h3 id="5-3-Linux-调度策略"><a href="#5-3-Linux-调度策略" class="headerlink" title="5.3 Linux 调度策略" data-stellar-navigation=""></a>5.3 Linux 调度策略</h3><p>Linux 提供了多种调度策略：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>调度策略</th>
+<th>类型</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SCHED_OTHER</code></td>
+<td>普通调度</td>
+<td>默认策略，面向通用任务</td>
+</tr>
+<tr>
+<td><code>SCHED_FIFO</code></td>
+<td>实时调度</td>
+<td>固定优先级，无普通时间片轮转</td>
+</tr>
+<tr>
+<td><code>SCHED_RR</code></td>
+<td>实时调度</td>
+<td>同优先级线程采用时间片轮转</td>
+</tr>
+<tr>
+<td><code>SCHED_DEADLINE</code></td>
+<td>截止时间调度</td>
+<td>基于运行预算、截止时间和周期</td>
+</tr>
+<tr>
+<td><code>SCHED_BATCH</code></td>
+<td>普通调度</td>
+<td>适合批处理任务</td>
+</tr>
+<tr>
+<td><code>SCHED_IDLE</code></td>
+<td>普通调度</td>
+<td>极低调度优先级</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>接下来我们介绍每一种策略是如何工作的。</p>
+<h4 id="5-3-1-SCHED-OTHER：普通调度策略"><a href="#5-3-1-SCHED-OTHER：普通调度策略" class="headerlink" title="5.3.1 SCHED_OTHER：普通调度策略" data-stellar-navigation=""></a>5.3.1 SCHED_OTHER：普通调度策略</h4><p>这是 Linux 默认使用的调度策略，如果我们通过 <code>std::thread</code> 创建线程且没有其他特殊配置，通常使用的就是这种策略。其设计目标不是保证某个线程立即执行，而是让多个任务相对公平地获得 CPU 时间。普通调度策略主要通过 nice 值影响 CPU 时间的分配。nice 的取值范围为 -20～19，默认值为 0。nice 值越小，线程获得 CPU 时间的权重越大。</p>
+<p>需要注意，nice 值并不是绝对的执行顺序。即使线程 A 的 nice 值为 -20，线程 B 的 nice 值为 19，线程 B 仍然有机会获得 CPU 时间。这与后面的实时调度策略存在本质区别。</p>
+<p>适用场景：<strong>普通应用程序、DDS 通信、网络服务、界面程序等不要求严格执行时限的任务。</strong></p>
+<h4 id="5-3-2-SCHED-FIFO：先进先出实时调度"><a href="#5-3-2-SCHED-FIFO：先进先出实时调度" class="headerlink" title="5.3.2 SCHED_FIFO：先进先出实时调度" data-stellar-navigation=""></a>5.3.2 SCHED_FIFO：先进先出实时调度</h4><p>FIFO 采用固定实时优先级调度，Linux 中的实时优先级范围为 1～99，数值越大，实时优先级越高。</p>
+<p>假设有三个线程：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>线程</th>
+<th>调度策略</th>
+<th>实时优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SafetyMonitor</td>
+<td><code>SCHED_FIFO</code></td>
+<td>90</td>
+</tr>
+<tr>
+<td>ControlLoop</td>
+<td><code>SCHED_FIFO</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td>MotorIO</td>
+<td><code>SCHED_FIFO</code></td>
+<td>70</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>当三个线程在同一个 CPU 核心上都可以运行时，SafetyMonitor 优先执行。假设 MotorIO 正在运行，此时 ControlLoop 又可以从休眠中被唤醒，调度器会优先安排 ControlLoop 执行，随后，如果 SafetyMonitor 也变为可运行状态，它又可以抢占 ControlLoop。这被称为<strong>抢占式调度</strong>。</p>
+<p>假设线程 A 和线程 B 的实时优先级都是 80。在 FIFO 策略下，先获得 CPU 的线程不会因为普通时间片耗尽而被同级线程抢占。通常，FIFO 线程会持续运行，直到它主动休眠、等待 IO 或互斥锁、调用 sched_yield()、执行结束，或者被更高优先级的线程抢占。系统的实时带宽限制也可能使其暂时停止运行。</p>
+<p>因此，使用 FIFO 存在低优先级线程可能长期得不到执行机会的问题，FIFO 适合<strong>周期性执行的控制线程</strong>，但必须设计线程的运行时间和等待机制。</p>
+<h4 id="5-3-3-SCHED-RR：时间片轮转实时调度"><a href="#5-3-3-SCHED-RR：时间片轮转实时调度" class="headerlink" title="5.3.3 SCHED_RR：时间片轮转实时调度" data-stellar-navigation=""></a>5.3.3 SCHED_RR：时间片轮转实时调度</h4><p>RR 可以理解为 FIFO 的改进版本，它仍然采用固定实时优先级，区别在于：相同优先级的线程之间，通过时间片进行轮流调度</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/SCHED_RR.png" alt="SCHED_RR" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="947" height="550" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[204.1573,30.5053,5.2391,1]}" data-stellar-image-source="/img/embedding/C++/SCHED_RR.png"></p>
+<p>需要注意的是，RR 的时间片轮转只针对相同实时优先级的线程，如果线程 A 的优先级是高于线程 B 的优先级，那么 A 不会仅仅因为时间片耗尽，就必须让 B 执行。</p>
+<h4 id="5-3-4-SCHED-DEADLINE：截止时间调度"><a href="#5-3-4-SCHED-DEADLINE：截止时间调度" class="headerlink" title="5.3.4 SCHED_DEADLINE：截止时间调度" data-stellar-navigation=""></a>5.3.4 SCHED_DEADLINE：截止时间调度</h4><p>这种调度策略关注的是：哪个任务需要更早完成以及需要给它分配多少 CPU 运行时间？其一般使用三个参数描述任务：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime</td>
+<td>每个周期内的 CPU 运行时间预算</td>
+</tr>
+<tr>
+<td>Deadline</td>
+<td>相对于本周期释放时刻的完成期限</td>
+</tr>
+<tr>
+<td>Period</td>
+<td>任务周期</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>一般要求：</p>
+<div class="has-jax">\[
+0 &lt; Runtime \leq Deadline \leq Period\]</div><p>假设现在有一个 1khz 的控制线程，每隔 1ms 计算一次控制指令，假设每次计算的最坏执行时间为 200us，可以设置：Runtime = 200 μs，Deadline = 800 μs，Period = 1000 μs，那么调度方式如下图：</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/截止时间调度.png" alt="截止时间调度" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="935" height="526" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[222.2598,16.4226,4.8111,1]}" data-stellar-image-source="/img/embedding/C++/截止时间调度.png"></p>
+<p>这组参数表示，每隔 1000 μs 需要获得最多 200 μs 的 CPU 执行预算，并希望在周期开始后的 800 μs 内完成任务。Linux 使用 EDF（Earliest Deadline First，最早截止时间优先）与 CBS（Constant Bandwidth Server，恒定带宽服务器）机制实现这种调度。</p>
+<h3 id="5-4-在-C-中设置线程调度策略"><a href="#5-4-在-C-中设置线程调度策略" class="headerlink" title="5.4 在 C++ 中设置线程调度策略" data-stellar-navigation=""></a>5.4 在 C++ 中设置线程调度策略</h3><figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;pthread.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;sched.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;cstring&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">controlLoop</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">struct</span> <span class="title class_">sched_param</span> param{};</span><br><span class="line"></span><br><span class="line">    param.sched_priority = <span class="number">80</span>;</span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> ret = <span class="built_in">pthread_setschedparam</span>(</span><br><span class="line">        <span class="built_in">pthread_self</span>(),</span><br><span class="line">        SCHED_FIFO,</span><br><span class="line">        &amp;param</span><br><span class="line">    );</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (ret != <span class="number">0</span>)</span><br><span class="line">    {</span><br><span class="line">        std::cerr &lt;&lt; <span class="built_in">strerror</span>(ret) &lt;&lt; std::endl;</span><br><span class="line">        <span class="keyword">return</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 执行控制循环</span></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>其中，<code>pthread_self()</code> 用于获取当前线程的线程标识，<code>SCHED_FIFO</code> 用于设置调度策略，<code>param.sched_priority</code> 用于设置实时优先级。可以使用以下命令查看线程调度策略：</p>
+<figure class="highlight sh"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ps -eLo pid,tid,cls,rtprio,pri,psr,<span class="built_in">comm</span></span><br></pre></td></tr></tbody></table></figure>
+<p>其中：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PID</td>
+<td>进程 ID</td>
+</tr>
+<tr>
+<td>TID</td>
+<td>线程 ID</td>
+</tr>
+<tr>
+<td>CLS</td>
+<td>调度类别</td>
+</tr>
+<tr>
+<td>RTPRIO</td>
+<td>实时优先级</td>
+</tr>
+<tr>
+<td>PRI</td>
+<td>调度优先级相关显示值</td>
+</tr>
+<tr>
+<td>PSR</td>
+<td>最近运行所在的 CPU</td>
+</tr>
+<tr>
+<td>COMM</td>
+<td>任务名称</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="5-5-优先级反转"><a href="#5-5-优先级反转" class="headerlink" title="5.5 优先级反转" data-stellar-navigation=""></a>5.5 优先级反转</h3><p>假设有三个线程运行在同一个 CPU 上，线程优先级分布如下</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>线程</th>
+<th>实时优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SafetyMonitor</td>
+<td>90</td>
+</tr>
+<tr>
+<td>ControlLoop</td>
+<td>60</td>
+</tr>
+<tr>
+<td>PublishThread</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>正常情况下，SafetyMonitor 的调度优先级最高。但假设 PublishThread 持有 SafetyMonitor 需要的互斥锁，然后 ControlLoop 开始运行并抢占 PublishThread。</p>
+<p>此时，SafetyMonitor 尽管优先级最高，却必须等待 PublishThread 释放锁，而 PublishThread 又无法及时获得 CPU。</p>
+<p>这就是<strong>优先级反转（Priority Inversion）</strong>。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/优先级反转.png" alt="优先级反转" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="921" height="535" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[32.1034,5.3764,18.8251,1]}" data-stellar-image-source="/img/embedding/C++/优先级反转.png"></p>
+<p>我们可以通过优先级继承来解决这个问题。</p>
+<h3 id="5-6-优先级继承"><a href="#5-6-优先级继承" class="headerlink" title="5.6 优先级继承" data-stellar-navigation=""></a>5.6 优先级继承</h3><p>优先级继承的核心思想是：<strong>当高优先级线程等待低优先级线程持有的互斥锁时，操作系统临时提高低优先级线程的有效优先级，使其能够尽快执行完临界区并释放锁。</strong></p>
+<p>例如：PublishThread 原始优先级：20SafetyMonitor 等待其释放锁PublishThread 临时有效优先级：90。此时 ControlLoop 的优先级为 60，无法再抢占 PublishThread。当 PublishThread 释放互斥锁后，其有效优先级恢复为原来的 20（假设没有其他优先级继承关系），SafetyMonitor 获取锁并继续运行。优先级继承并没有消除 SafetyMonitor 等待锁的过程，而是消除了中优先级线程造成的额外等待。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/img/embedding/C++/优先级继承.png" alt="优先级继承" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="940" height="1228" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[34.7262,9.0324,3.691,1]}" data-stellar-image-source="/img/embedding/C++/优先级继承.png"></p>
+<p>优先级继承是底层互斥锁的属性，而不是 RAII 锁管理对象的属性。在 Linux 中，可以通过 POSIX 线程库设置：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;pthread.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">pthread_mutex_t</span> mtx;</span><br><span class="line"><span class="type">pthread_mutexattr_t</span> attr;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 初始化互斥锁属性</span></span><br><span class="line"><span class="built_in">pthread_mutexattr_init</span>(&amp;attr);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 设置优先级继承协议</span></span><br><span class="line"><span class="built_in">pthread_mutexattr_setprotocol</span>(</span><br><span class="line">    &amp;attr,</span><br><span class="line">    PTHREAD_PRIO_INHERIT</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 根据属性初始化互斥锁</span></span><br><span class="line"><span class="built_in">pthread_mutex_init</span>(&amp;mtx, &amp;attr);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 释放属性对象</span></span><br><span class="line"><span class="built_in">pthread_mutexattr_destroy</span>(&amp;attr);</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="5-7-控制周期"><a href="#5-7-控制周期" class="headerlink" title="5.7 控制周期" data-stellar-navigation=""></a>5.7 控制周期</h3><p>在控制系统中，许多线程需要按照固定频率执行，频率是周期的倒数。一般来说有以下几个常用指标：eadline、Jitter 和 WCET。</p>
+<p>Deadline：截止时间任务，表示必须在什么时间之前完成。对于一个 500 Hz 的控制线程，可以将相对截止时间设计为 2 ms。如果本次控制任务直到第 2.5 ms 才完成，就发生了 Deadline Miss，即错过截止时间。周期和截止时间经常相等，但不是同一个概念。具体系统也可以设置小于周期的截止时间。</p>
+<p>Jitter：抖动抖动，表示任务实际运行时间特征相对理想时间特征的波动。假设一个 500 Hz 的控制线程，理想周期为 2 ms。实际测量得到其执行周期在 2ms 附近跳动。定义第 $k$ 次实际启动时刻为 $s_k$，理想周期为 $T$，则周期误差可以表示为：</p>
+<div class="has-jax">\[
+J_k=(s_k-s_{k-1})-T\]</div><p>WCET：最坏执行时间，表示任务在所定义的运行条件下可能达到的最坏执行时间上界。</p>
+<p>如何实现固定周期线程呢？我们应该使用绝对时间安排每次任务的启动：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;thread&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;chrono&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;cstdint&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std::chrono_literals;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">controlLoop</span><span class="params">(std::stop_token token)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">using</span> Clock = std::chrono::steady_clock;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">constexpr</span> <span class="keyword">auto</span> period = <span class="number">2</span>ms;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">auto</span> next = Clock::<span class="built_in">now</span>();</span><br><span class="line"></span><br><span class="line">    <span class="type">uint64_t</span> deadline_miss = <span class="number">0</span>;</span><br><span class="line">    <span class="type">uint64_t</span> skipped_cycles = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (!token.<span class="built_in">stop_requested</span>())</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">auto</span> deadline = next + period;</span><br><span class="line"></span><br><span class="line">        doControl();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">auto</span> finish = Clock::<span class="built_in">now</span>();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (finish &gt; deadline)</span><br><span class="line">        {</span><br><span class="line">            ++deadline_miss;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        next = deadline;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 跳过已经错过的释放时刻，</span></span><br><span class="line">        <span class="comment">// 避免连续快速补跑控制任务</span></span><br><span class="line">        <span class="keyword">while</span> (next &lt; finish)</span><br><span class="line">        {</span><br><span class="line">            next += period;</span><br><span class="line">            ++skipped_cycles;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        std::this_thread::<span class="built_in">sleep_until</span>(next);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>这里采用了跳过过期周期的策略，而不是在任务超时后连续补跑。</p>
+<p>实际控制系统还需要对连续超时或严重超时设置降级、安全停机等处理策略。</p>
+<p>另外，sleep_until() 只能指定休眠目标时刻，不能保证线程在目标时刻立即获得 CPU。实际唤醒延迟仍受 Linux 调度和系统负载影响。</p>
+<p>在 Linux 系统编程中，也可以使用 clock_nanosleep() 和 TIMER_ABSTIME 实现基于绝对时间的周期控制，减少相对休眠导致的时间漂移。</p>
+<h2 id="六、时间戳、序列号和数据一致性"><a href="#六、时间戳、序列号和数据一致性" class="headerlink" title="六、时间戳、序列号和数据一致性" data-stellar-navigation=""></a>六、时间戳、序列号和数据一致性</h2><h3 id="6-1-时间戳"><a href="#6-1-时间戳" class="headerlink" title="6.1 时间戳" data-stellar-navigation=""></a>6.1 时间戳</h3><p>C++ 中常见的是中包括：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>时钟</th>
+<th>中文名</th>
+<th>特点</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>system_clock</code></td>
+<td>系统时钟</td>
+<td>系统墙上时间，可能发生调整</td>
+<td>日志日期、外部时间</td>
+</tr>
+<tr>
+<td><code>steady_clock</code></td>
+<td>稳定时钟（单调时钟）</td>
+<td>单调时钟，不会因系统时间调整而倒退</td>
+<td>控制周期、超时判断</td>
+</tr>
+<tr>
+<td><code>high_resolution_clock</code></td>
+<td>高精度时钟</td>
+<td>实现提供的高精度时钟，不保证单调</td>
+<td>依实现而定的精细测量</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>在控制周期计算、线程耗时测量和通信超时判断中，应优先使用 <code>steady_clock</code>。</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">uint64_t</span> <span class="title">nowNs</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">using</span> <span class="keyword">namespace</span> std::chrono;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">duration_cast</span>&lt;nanoseconds&gt;(</span><br><span class="line">        steady_clock::<span class="built_in">now</span>().<span class="built_in">time_since_epoch</span>()</span><br><span class="line">    ).<span class="built_in">count</span>();</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>单调时间戳的起点并不一定对应 Unix 时间。</p>
+<p>对于跨进程通信，需要明确双方使用相同的时钟来源和时间基准；对于跨设备通信，还需要考虑 PTP 等时钟同步机制，不能直接比较两台设备各自的单调时间戳。</p>
+<p>同样的，我们也可以使用单调时钟对过期数据进行判断，例如：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">constexpr</span> <span class="type">uint64_t</span> MAX_AGE_NS =</span><br><span class="line">    <span class="number">20'000'000</span>;  <span class="comment">// 20 ms</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">isFresh</span><span class="params">(<span class="type">const</span> MotorState&amp; state)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="type">const</span> <span class="keyword">auto</span> now = <span class="built_in">nowNs</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (!state.valid ||</span><br><span class="line">        state.timestamp_ns &gt; now)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> now - state.timestamp_ns</span><br><span class="line">           &lt;= MAX_AGE_NS;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>在控制线程中：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> state = stateStore.<span class="built_in">read</span>();</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (!state || !<span class="built_in">isFresh</span>(*state))</span><br><span class="line">{</span><br><span class="line">    <span class="comment">// 进入预先定义的安全处理流程</span></span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="built_in">calculateControl</span>(*state);</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="6-2-序列号"><a href="#6-2-序列号" class="headerlink" title="6.2 序列号" data-stellar-navigation=""></a>6.2 序列号</h3><p>序列号通常在每次成功产生新数据时递增，主要用于判断是否出现新数据、重复数据、丢帧和乱序问题。需要注意，序列号跳变并不一定说明通信层丢包。例如在 LatestValueStore 中，生产者更新了 5 次，而消费者只读取了最新的一次，也会出现序列号跳变。这是覆盖式数据存储的正常行为。实际工程还可以增加 session_id 或 boot_id，用来识别设备重启后的新会话。</p>
+<h3 id="6-3-跨线程帧匹配"><a href="#6-3-跨线程帧匹配" class="headerlink" title="6.3 跨线程帧匹配" data-stellar-navigation=""></a>6.3 跨线程帧匹配</h3><p>假设机器人具有两个数据采集线程，一个以 500 hz 运行，另一个以 200 hz 运行，在控制线程读取时就可能存在机器人状态的时间偏差，以下是一些常见的解决方案：</p>
+<div class="table-container">
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>原理</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最新值匹配</td>
+<td>读取各设备的最新反馈</td>
+<td>简单、延迟较低</td>
+</tr>
+<tr>
+<td>时间窗口匹配</td>
+<td>选择时间差在允许范围内的数据</td>
+<td>一致性更好</td>
+</tr>
+<tr>
+<td>插值</td>
+<td>根据前后采样估计目标时刻状态</td>
+<td>需要缓存及数学处理</td>
+</tr>
+<tr>
+<td>外推</td>
+<td>根据历史状态预测目标时刻</td>
+<td>延迟低但存在预测误差</td>
+</tr>
+<tr>
+<td>硬件同步采样</td>
+<td>通过触发信号等机制统一采集时刻</td>
+<td>同步性强，依赖硬件</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>需要区分两个概念：数据新鲜度表示单个数据距离当前时刻有多远。数据时间一致性表示多个数据之间的采集时刻相差多大。两份数据可能都没有过期，但彼此之间的时间偏差仍然过大。</p>
+<h2 id="七、多线程性能测量"><a href="#七、多线程性能测量" class="headerlink" title="七、多线程性能测量" data-stellar-navigation=""></a>七、多线程性能测量</h2><h3 id="7-1-测量任务执行耗时"><a href="#7-1-测量任务执行耗时" class="headerlink" title="7.1 测量任务执行耗时" data-stellar-navigation=""></a>7.1 测量任务执行耗时</h3><p>可以使用单调时钟 <code>std::chrono::steady_clock</code>：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">using</span> Clock = std::chrono::steady_clock;</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> start = Clock::<span class="built_in">now</span>();</span><br><span class="line"></span><br><span class="line">doControl();</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> end = Clock::<span class="built_in">now</span>();</span><br><span class="line"></span><br><span class="line"><span class="type">double</span> elapsed_us =</span><br><span class="line">    std::chrono::<span class="built_in">duration</span>&lt;<span class="type">double</span>, std::micro&gt;(</span><br><span class="line">        end - start</span><br><span class="line">    ).<span class="built_in">count</span>();</span><br></pre></td></tr></tbody></table></figure>
+<p>这个方法测得的是两个时刻之间的实际经过时间，其中可能包括线程被抢占、锁等待等时间。如果希望测量线程真正占用 CPU 的时间，可以在 Linux 中使用：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">clock_gettime</span>(CLOCK_THREAD_CPUTIME_ID, &amp;ts);</span><br></pre></td></tr></tbody></table></figure>
+<p>两者结合有助于区分任务本身计算较慢，还是任务运行期间被阻塞、被抢占。</p>
+<h3 id="7-2-测量锁等待时间"><a href="#7-2-测量锁等待时间" class="headerlink" title="7.2 测量锁等待时间" data-stellar-navigation=""></a>7.2 测量锁等待时间</h3><figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> before = Clock::<span class="built_in">now</span>();</span><br><span class="line"></span><br><span class="line"><span class="function">std::unique_lock&lt;std::mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> acquired = Clock::<span class="built_in">now</span>();</span><br><span class="line"></span><br><span class="line"><span class="built_in">updateSharedData</span>();</span><br><span class="line"></span><br><span class="line">lock.<span class="built_in">unlock</span>();</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> released = Clock::<span class="built_in">now</span>();</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> wait_time = acquired - before; <span class="comment">// 等待获取锁</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> hold_time = released - acquired; <span class="comment">// 临界区花的时间</span></span><br></pre></td></tr></tbody></table></figure>
+<p>这两个指标可以帮助判断不同问题。如果锁等待时间很长，可能存在多个线程频繁竞争同一把锁，或者持锁线程被抢占。如果持锁时间很长，可能是临界区过大、临界区内执行了耗时 IO，或者持锁线程发生调度延迟。注意，上述测量还包含少量计时和解锁开销。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结" data-stellar-navigation=""></a>总结</h2><p>从线程创建到数据竞争，这部分并不复杂，难的是在系统中实现。接下来我会设计并分析一套机器人的硬件连接层系统。</p>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/C-C/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>C/C++</a><a class="tag" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>嵌入式</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC%2B%2B-2%2F&amp;title=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%20-%20HCC's%20Blog&amp;summary=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%20-%20HCC's%20Blog&amp;url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC%2B%2B-2%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC%2B%2B-2%2F&amp;text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%20-%20HCC's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%20-%20HCC's%20Blog%0Ahttps%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC%2B%2B-2%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=C%2FC%2B%2B%20%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%20-%20HCC's%20Blog&amp;body=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC%2B%2B-2%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fwww.hcc1203.top%2Fposts%2Fembedding%2FC%2B%2B-2%2F" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/posts/job/JobQA-9/" data-stellar-navigation="">库犸科技嵌入式软件一面</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="sitemap" style="column-count:3;"><div class="sitemap-group"><span class="fs15">浏览博客</span><a href="/">最近文章</a><a href="/archives/">内容归档</a></div><div class="sitemap-group"><span class="fs15">分类查找</span><a href="/categories/">分类</a><a href="/tags/">标签</a></div><div class="sitemap-group"><span class="fs15">关于</span><a href="/about/">关于我</a></div></div><div class="text"><p>本站由 <a href="/">HCC</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region="" id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87" data-stellar-navigation=""><span class="toc-text">学习目标</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%80%E3%80%81%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B" data-stellar-navigation=""><span class="toc-text">一、进程与线程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-1-%E7%A8%8B%E5%BA%8F%E4%B8%8E%E8%BF%9B%E7%A8%8B" data-stellar-navigation=""><span class="toc-text">1.1 程序与进程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-2-%E8%BF%9B%E7%A8%8B%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4%E4%B8%8E%E8%B5%84%E6%BA%90%E9%9A%94%E7%A6%BB" data-stellar-navigation=""><span class="toc-text">1.2 进程地址空间与资源隔离</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-3-%E7%BA%BF%E7%A8%8B" data-stellar-navigation=""><span class="toc-text">1.3 线程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-4-%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%B9%B6%E8%A1%8C" data-stellar-navigation=""><span class="toc-text">1.4 并发与并行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-5-%E7%BA%BF%E7%A8%8B%E5%88%9B%E5%BB%BA" data-stellar-navigation=""><span class="toc-text">1.5 线程创建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-6-%E7%BA%BF%E7%A8%8B%E7%9A%84%E9%80%80%E5%87%BA%E4%B8%8E%E5%9B%9E%E6%94%B6" data-stellar-navigation=""><span class="toc-text">1.6 线程的退出与回收</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%8C%E3%80%81%E5%85%B1%E4%BA%AB%E6%95%B0%E6%8D%AE%E5%92%8C%E7%BA%BF%E7%A8%8B%E5%90%8C%E6%AD%A5" data-stellar-navigation=""><span class="toc-text">二、共享数据和线程同步</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-1-%E6%95%B0%E6%8D%AE%E7%AB%9E%E4%BA%89" data-stellar-navigation=""><span class="toc-text">2.1 数据竞争</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-2-std-mutex" data-stellar-navigation=""><span class="toc-text">2.2 std::mutex</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-3-std-lock-guard" data-stellar-navigation=""><span class="toc-text">2.3 std::lock_guard</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-4-std-unique-lock" data-stellar-navigation=""><span class="toc-text">2.4 std::unique_lock</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-5-std-scoped-lock" data-stellar-navigation=""><span class="toc-text">2.5 std::scoped_lock</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%89%E3%80%81%E7%BA%BF%E7%A8%8B%E5%8D%8F%E4%BD%9C%E4%B8%8E%E6%AD%BB%E9%94%81" data-stellar-navigation=""><span class="toc-text">三、线程协作与死锁</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-1-lambda-%E8%A1%A8%E8%BE%BE%E5%BC%8F" data-stellar-navigation=""><span class="toc-text">3.1 lambda 表达式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-2-%E6%9D%A1%E4%BB%B6%E5%8F%98%E9%87%8F" data-stellar-navigation=""><span class="toc-text">3.2 条件变量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-3-std-atomic-%E5%8E%9F%E5%AD%90%E5%8F%98%E9%87%8F" data-stellar-navigation=""><span class="toc-text">3.3 std::atomic 原子变量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-4-%E6%AD%BB%E9%94%81" data-stellar-navigation=""><span class="toc-text">3.4 死锁</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%9B%9B%E3%80%81%E7%BA%BF%E7%A8%8B%E9%97%B4%E9%80%9A%E8%AE%AF" data-stellar-navigation=""><span class="toc-text">四、线程间通讯</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-1-%E5%85%B1%E4%BA%AB%E7%BC%93%E5%86%B2%E5%8C%BA" data-stellar-navigation=""><span class="toc-text">4.1 共享缓冲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-2-%E6%9C%89%E7%95%8C%E9%98%9F%E5%88%97" data-stellar-navigation=""><span class="toc-text">4.2 有界队列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-3-%E7%8E%AF%E5%BD%A2%E7%BC%93%E5%86%B2%E5%8C%BA" data-stellar-navigation=""><span class="toc-text">4.3 环形缓冲区</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%94%E3%80%81Linux-%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E5%92%8C%E5%AE%9E%E6%97%B6%E6%8E%A7%E5%88%B6" data-stellar-navigation=""><span class="toc-text">五、Linux 线程调度和实时控制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-1-Linux-%E7%BA%BF%E7%A8%8B%E7%8A%B6%E6%80%81" data-stellar-navigation=""><span class="toc-text">5.1 Linux 线程状态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-2-%E7%BA%BF%E7%A8%8B%E4%B8%8A%E4%B8%8B%E6%96%87%E5%88%87%E6%8D%A2" data-stellar-navigation=""><span class="toc-text">5.2 线程上下文切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-3-Linux-%E8%B0%83%E5%BA%A6%E7%AD%96%E7%95%A5" data-stellar-navigation=""><span class="toc-text">5.3 Linux 调度策略</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link ui-interactive" href="#5-3-1-SCHED-OTHER%EF%BC%9A%E6%99%AE%E9%80%9A%E8%B0%83%E5%BA%A6%E7%AD%96%E7%95%A5" data-stellar-navigation=""><span class="toc-text">5.3.1 SCHED_OTHER：普通调度策略</span></a></li><li class="toc-item toc-level-4"><a class="toc-link ui-interactive" href="#5-3-2-SCHED-FIFO%EF%BC%9A%E5%85%88%E8%BF%9B%E5%85%88%E5%87%BA%E5%AE%9E%E6%97%B6%E8%B0%83%E5%BA%A6" data-stellar-navigation=""><span class="toc-text">5.3.2 SCHED_FIFO：先进先出实时调度</span></a></li><li class="toc-item toc-level-4"><a class="toc-link ui-interactive" href="#5-3-3-SCHED-RR%EF%BC%9A%E6%97%B6%E9%97%B4%E7%89%87%E8%BD%AE%E8%BD%AC%E5%AE%9E%E6%97%B6%E8%B0%83%E5%BA%A6" data-stellar-navigation=""><span class="toc-text">5.3.3 SCHED_RR：时间片轮转实时调度</span></a></li><li class="toc-item toc-level-4"><a class="toc-link ui-interactive" href="#5-3-4-SCHED-DEADLINE%EF%BC%9A%E6%88%AA%E6%AD%A2%E6%97%B6%E9%97%B4%E8%B0%83%E5%BA%A6" data-stellar-navigation=""><span class="toc-text">5.3.4 SCHED_DEADLINE：截止时间调度</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-4-%E5%9C%A8-C-%E4%B8%AD%E8%AE%BE%E7%BD%AE%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%AD%96%E7%95%A5" data-stellar-navigation=""><span class="toc-text">5.4 在 C++ 中设置线程调度策略</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-5-%E4%BC%98%E5%85%88%E7%BA%A7%E5%8F%8D%E8%BD%AC" data-stellar-navigation=""><span class="toc-text">5.5 优先级反转</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-6-%E4%BC%98%E5%85%88%E7%BA%A7%E7%BB%A7%E6%89%BF" data-stellar-navigation=""><span class="toc-text">5.6 优先级继承</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-7-%E6%8E%A7%E5%88%B6%E5%91%A8%E6%9C%9F" data-stellar-navigation=""><span class="toc-text">5.7 控制周期</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AD%E3%80%81%E6%97%B6%E9%97%B4%E6%88%B3%E3%80%81%E5%BA%8F%E5%88%97%E5%8F%B7%E5%92%8C%E6%95%B0%E6%8D%AE%E4%B8%80%E8%87%B4%E6%80%A7" data-stellar-navigation=""><span class="toc-text">六、时间戳、序列号和数据一致性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#6-1-%E6%97%B6%E9%97%B4%E6%88%B3" data-stellar-navigation=""><span class="toc-text">6.1 时间戳</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#6-2-%E5%BA%8F%E5%88%97%E5%8F%B7" data-stellar-navigation=""><span class="toc-text">6.2 序列号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#6-3-%E8%B7%A8%E7%BA%BF%E7%A8%8B%E5%B8%A7%E5%8C%B9%E9%85%8D" data-stellar-navigation=""><span class="toc-text">6.3 跨线程帧匹配</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%83%E3%80%81%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%80%A7%E8%83%BD%E6%B5%8B%E9%87%8F" data-stellar-navigation=""><span class="toc-text">七、多线程性能测量</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-1-%E6%B5%8B%E9%87%8F%E4%BB%BB%E5%8A%A1%E6%89%A7%E8%A1%8C%E8%80%97%E6%97%B6" data-stellar-navigation=""><span class="toc-text">7.1 测量任务执行耗时</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#7-2-%E6%B5%8B%E9%87%8F%E9%94%81%E7%AD%89%E5%BE%85%E6%97%B6%E9%97%B4" data-stellar-navigation=""><span class="toc-text">7.2 测量锁等待时间</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E6%80%BB%E7%BB%93" data-stellar-navigation=""><span class="toc-text">总结</span></a></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region="" class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region="" class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden="">
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label=""></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "https://www.hcc1203.top/posts/embedding/C++-2/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer=""></script>
+<script data-stellar-script="core" defer="" src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"color-scheme-switch","module":"/js/runtime/extensions/color-scheme-switch.js","scope":"document","when":{"always":true},"config":{"messages":{"light":"切换到浅色模式","dark":"切换到深色模式","auto":"切换到跟随系统配色"}}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"mathjax","module":"/js/runtime/extensions/mathjax.js","scope":"region","when":{"selector":".has-jax, script[type^='math/tex']"},"config":{"options":{},"asset":"https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&amp;runtime=1"></script>
+
+
+<!-- inject -->
+
+
+<script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
+</div>
+
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"https://www.hcc1203.top/posts/embedding/C++-2/","signature":"e9d9686a8fc8c8bf95838222fccaadd1731837a8e38c80d9d294f9d2894d3a95"}</script></body></html>
